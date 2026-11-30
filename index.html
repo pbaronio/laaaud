@@ -86,69 +86,74 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .citta.static .world{display:flex;flex-wrap:wrap;align-content:flex-end;gap:8px;padding:var(--m)}
 .citta.static .blk{position:relative;visibility:visible}
 
-.rete{position:relative;color:var(--crema);background:var(--prugna)}
-.rete .stage{position:relative;height:78vw;min-height:100svh}
-.rete .left{position:absolute;left:1.39vw;top:8.33vw;bottom:0;width:45vw}
-.rete .num{display:flex;align-items:baseline;gap:.9vw;height:10.4vw}
-.rete .num b{font-family:var(--display);font-weight:400;font-size:10.97vw;line-height:.8;color:var(--arancio);font-variant-numeric:tabular-nums}
-.rete .num span{font-family:var(--display);font-size:2.99vw;line-height:normal}
-.rete .big{position:absolute;top:40.4vw;left:.55vw;width:29.9vw;font-size:2.71vw;line-height:1.1;letter-spacing:-.03em;font-weight:700;color:#fff}
-.rete .txt a{position:absolute;top:51.3vw;left:.55vw;font-family:var(--inter);font-size:max(15px,1.25vw);font-weight:400;white-space:nowrap;color:var(--crema)}
-.rete .map{position:absolute;left:53.45vw;top:8.33vw;width:42.4vw;height:55.1vw}
-.rete .map img{object-fit:contain}
 .pin{position:absolute;width:3.3vw;height:3.5vw;transform:translate(-50%,-100%);background:var(--crema);padding:.25vw;box-shadow:0 10px 24px -10px rgba(0,0,0,.6)}
 .pin img{border-radius:2px}
 .pin::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:var(--crema);transform:translateX(-50%) rotate(45deg);z-index:-1}
 
-.vicino{position:relative;height:78vw;min-height:100svh;overflow:hidden;display:grid;place-items:center;text-align:center;touch-action:pan-y}
-.vicino .t{position:relative;z-index:1000;pointer-events:none;color:var(--prugna);width:44.4vw;height:16.7vw;display:grid;place-items:center;isolation:isolate;transform:rotate(.6deg)}
-.vicino .t .bk{position:absolute;inset:0;z-index:-1}
-.vicino .t .bk:nth-child(1){background:var(--lilla)}
-.vicino .t .bk:nth-child(2){background:var(--arancio)}
-.vicino .t .bk:nth-child(3){background:var(--crema)}
-.vicino .t h2{font-family:var(--display);font-weight:400;font-size:6.25vw;line-height:.95;letter-spacing:-.035em;width:38.9vw;margin:0}
-.vicino [data-trail]{z-index:1;isolation:isolate}
-.trail{width:100%;height:100%;position:absolute;inset:0}
-.trail__set{opacity:0;pointer-events:none}
-.trail__list{gap:1em;flex-flow:wrap;display:flex}
-.trail__item{z-index:10;pointer-events:none;user-select:none}
-.trail__card{aspect-ratio:158/211;width:11vw;min-width:90px;position:relative;overflow:hidden}
-.trail__img{object-fit:cover;width:100%;height:100%;display:block;position:absolute;inset:0}
-[data-trail-item="hidden"]{transform:translate(-50%,-50%) scale(0) rotate(-20deg);position:absolute}
-[data-trail-item="visible"]{transform:translate(-50%,-50%) scale(1) rotate(.001deg);transition:transform .4s cubic-bezier(.625,.05,0,1);position:absolute}
-[data-trail-item="transition-out"]{transform:translate(-50%,-50%) scale(0) rotate(180deg);transition:transform .8s cubic-bezier(.625,0,.875,0);position:absolute}
+.sol{position:relative;z-index:2;background:var(--prugna);color:var(--crema);height:137.6vw;overflow:hidden}
+.sol h2{position:absolute;left:4.9vw;top:15.26vw;width:90.2vw;text-align:center;font-family:var(--display);font-weight:400;font-size:18.43vw;line-height:.88;letter-spacing:-.02em;color:var(--lilla)}
+.ln{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.ln > span{display:block}
+.sol .side{position:absolute;top:41.42vw;color:var(--lilla)}
+.sol .side.l{left:1.46vw}.sol .side.r{right:1.5vw}
+.eco{position:absolute;aspect-ratio:335.8/424.4}
+.eco > *{position:absolute;inset:0;display:block}
+.eco i:nth-child(1){background:var(--lilla)}
+.eco i:nth-child(2){background:var(--arancio)}
+.eco figure{overflow:hidden}
+.sol .eco{left:25.38vw;top:82.72vw;width:23.32vw}
+.sol .lab{position:absolute;left:50.71vw;top:83.36vw;color:rgba(255,255,255,.6)}
+.tx{font-size:max(16px,1.53vw);line-height:1.2;letter-spacing:-.01em;font-weight:500}
+.tx p+p{margin-top:1.2em}
+.sol .tx{position:absolute;left:50.71vw;top:85.45vw;width:23.63vw;color:rgba(255,255,255,.8)}
 
-.servizi{position:relative}
-.sv-stage{position:relative;height:100svh}
-.sv-wrap{position:absolute;left:0;right:0;top:50%;height:38.3vw;transform:translateY(-50%)}
-.sv-bar{display:none!important}
-.sv-side{position:absolute;left:0;top:0;bottom:0;width:17vw;background:var(--prugna)}
-.sv-nav{position:absolute;left:1.39vw;top:0;display:flex;flex-direction:column;gap:.75vw;color:#fff}
-.sv-nav button{text-align:left;display:flex;gap:.7vw;align-items:baseline;font-size:max(13px,1.04vw);font-weight:700;text-transform:uppercase;color:#6F5B73;transition:color .4s}
-.sv-nav button b{font-family:var(--display);font-weight:400;font-size:max(18px,1.53vw);line-height:normal;text-transform:none;color:#fff;opacity:.35;transition:opacity .4s}
-.sv-nav button.on{color:#fff}.sv-nav button.on b{opacity:1}
-.sv-lab-m{display:none;font-family:var(--text)!important;font-weight:700;letter-spacing:0}
-.sv-nav .sv-lab{margin-bottom:.45vw;font-family:var(--text);font-size:max(13px,1.04vw);font-weight:700;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
+.vid{position:relative;z-index:2;background:var(--lilla);height:112.7vw;overflow:hidden}
+.vid .sm{position:absolute;left:1.41vw;top:3.16vw;width:23.32vw;height:21.32vw;overflow:hidden}
+.st{font-weight:700;line-height:.94;letter-spacing:-.05em}
+.vid h2{position:absolute;left:38.65vw;top:3.72vw;width:36.02vw;font-size:4.44vw}
+.vid .lab{position:absolute;left:38.44vw;top:30.47vw}
+.vid .tx{position:absolute;left:38.44vw;top:32.4vw;width:34.83vw}
+.vid .big{position:absolute;left:1.39vw;top:45.62vw;width:97.24vw;height:56.21vw;overflow:hidden;display:block;cursor:pointer}
+.vid .big img{will-change:transform}
+.vid .play{position:absolute;left:50%;top:50%;width:11.78vw;min-width:110px;height:3.98vw;min-height:40px;transform:translate(-50%,-50%) rotate(-.1deg);background:var(--crema);display:grid;place-items:center;transition:background .4s,color .4s}
+.vid .big:hover .play{background:var(--prugna);color:var(--crema)}
 
-.sv-bar{height:2px;background:#D8CCC2;margin-top:1.2vw;position:relative;width:11.8vw}
-.sv-bar i{position:absolute;inset:0;background:var(--prugna);transform-origin:0 50%;transform:scaleX(0)}
-.sv-body{position:absolute;left:22.85vw;top:-1.1vw;width:35.6vw;display:grid}
-.sv-item{grid-area:1/1;display:flex;flex-direction:column;visibility:hidden}
-.sv-item.on{visibility:visible}
-.sv-item h3{font-family:var(--display);font-weight:400;font-size:6.94vw;line-height:.87;letter-spacing:-.035em}
-.sv-item .d{font-size:max(16px,1.46vw);line-height:1.3;font-weight:500;width:30vw;margin-top:2.64vw;padding-left:.42vw}
-.sv-item ul{list-style:none;margin-top:2.64vw;width:27.8vw;border-top:1px solid #DCCFC4}
-.sv-item li{font-weight:500;line-height:1.3;font-size:max(16px,1.46vw);padding:1.04vw 0;border-bottom:1px solid #DCCFC4}
-.sv-item .meta{display:flex;align-items:center;gap:1.4vw;margin-top:3.2vw;font-size:max(16px,1.46vw);font-weight:500;line-height:1.3}
-.sv-item .split{overflow:hidden;display:block}
-.sv-item .split > *{display:block}
-.sv-ph{position:absolute;left:65.6vw;top:0;width:30.7vw;height:38.3vw}
-.sv-card{position:absolute;inset:0;will-change:transform}
-.sv-card .bgc{position:absolute;inset:0;border-radius:4px;transform:translate(-.35vw,-.35vw)}
-.sv-card .im{position:absolute;inset:0;overflow:hidden;border-radius:4px}
-.sv-card:nth-child(1) .bgc{background:var(--lilla)}
-.sv-card:nth-child(2) .bgc{background:var(--arancio)}
-.sv-card:nth-child(3) .bgc{background:var(--prugna)}
+.srv{position:relative;z-index:2;background:#fff;height:177.4vw}
+.srv h2{position:absolute;left:20.73vw;top:7.83vw;width:58.54vw;text-align:center;font-family:var(--display);font-weight:400;font-size:18.43vw;line-height:.81;letter-spacing:-.02em}
+.srv h2 .n{color:var(--arancio);display:inline-block;position:relative;isolation:isolate}
+.srv h2 .n i{position:absolute;left:0;top:0;color:var(--lilla);font-style:normal;z-index:-1}
+.srv .im{position:absolute;overflow:hidden}
+.srv .im img{will-change:transform;height:112%;margin-top:-6%}
+.srv .card{position:absolute;width:25.3vw}
+.srv .card h3{font-size:3.06vw}
+.srv .card .tx{margin-top:1.11vw;width:21.97vw}
+.more{margin-top:1.11vw;display:inline-flex;align-items:center;height:max(40px,3.58vw);padding:0 max(14px,1.32vw);border:1px solid var(--prugna);transition:background .4s,color .4s;white-space:nowrap}
+.more:hover{background:var(--prugna);color:#fff}
+
+.rete{position:relative;z-index:2;color:var(--crema);background:var(--prugna);height:224.4vw}
+.rete .nums{position:absolute;left:1.39vw;top:7.57vw;width:97.22vw;display:grid;grid-template-columns:repeat(3,1fr);gap:1px}
+.rete .nums b{display:block;text-align:center;font-family:var(--display);font-weight:400;font-size:24.3vw;line-height:.8;color:var(--arancio);font-variant-numeric:tabular-nums}
+.rete .nums span{display:block;text-align:center;margin-top:3.6vw}
+.rete .map{position:absolute;left:1.41vw;top:40.56vw;width:97.07vw;height:74.76vw;background:#3A1A40;border-radius:8px;overflow:hidden}
+.rete .mapin{position:absolute;top:4.4vw;bottom:4.4vw;left:50%;aspect-ratio:610/793;transform:translateX(-50%)}
+.rete .mapin > img{object-fit:contain}
+.rete .rlab{position:absolute;left:1.41vw;top:122.34vw}
+.roster{position:absolute;left:0;right:0;top:125.8vw;overflow:hidden;cursor:grab}
+.roster .track{display:flex;gap:.625vw;width:max-content;padding-left:1.41vw;will-change:transform}
+.roster figure{width:22.94vw;flex:none}
+.roster .ph{height:28.47vw;overflow:hidden}
+.roster figcaption{margin-top:1.02vw;color:rgba(255,241,224,.5);white-space:nowrap}
+.faq{position:absolute;left:1.34vw;top:173.53vw;width:96.1vw;display:grid;grid-template-columns:47.52vw 1fr}
+.faq h2{font-size:3.06vw;width:25.3vw}
+.faq ul{list-style:none;margin-top:1.38vw;border-bottom:1px solid rgba(255,241,224,.3)}
+.faq li{border-top:1px solid rgba(255,241,224,.3)}
+.faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:2vw;padding:max(12px,1.1vw) 0;font-size:max(15px,1.25vw);font-weight:500;text-align:left}
+.faq button b{font-weight:500;font-size:max(18px,1.53vw);line-height:1;color:#fff;transition:transform .5s cubic-bezier(.625,.05,0,1)}
+.faq li.on button b{transform:rotate(45deg)}
+.faq .a{height:0;overflow:hidden}
+.faq .a p{padding:0 0 max(14px,1.4vw);width:36.1vw;font-size:max(14px,1.04vw);line-height:1.3;color:rgba(255,241,224,.6)}
+.faq li.on .a{height:auto}
+
 :root{
   --pill-color:#220227;
   --pill-color-background:#FF5A29;
@@ -214,6 +219,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .panel input{font:inherit;font-size:20px;letter-spacing:0;text-transform:none;border:0;border-bottom:1.5px solid rgba(34,2,39,.3);background:none;padding:6px 0;color:var(--prugna)}
 .panel input:focus{outline:0;border-bottom-color:var(--arancio)}
 .panel .close{position:absolute;right:24px;top:24px;font-size:28px}
+.panel .sv-list{list-style:none;margin:1.5vh 0 4vh;border-top:1px solid #DCCFC4}.panel .sv-list li{padding:14px 0;border-bottom:1px solid #DCCFC4;font-weight:500}.panel .sv-price{opacity:1;font-weight:500;margin-bottom:2vh}.panel .sv-price:empty{display:none}
 .panel .ok{display:none;color:var(--arancio);font-weight:500}.panel .ok.show{display:block}
 
 .dot{z-index:2000;background-color:#FF5A29;border:1px solid #FF5A29;border-radius:0;width:1em;height:1em;transition:background-color .375s cubic-bezier(.625,.05,0,1),height .375s cubic-bezier(.625,.05,0,1),width .375s cubic-bezier(.625,.05,0,1),rotate .375s cubic-bezier(.625,.05,0,1),border-color .375s;position:fixed;inset:0% auto auto 0%;pointer-events:none}
@@ -244,23 +250,24 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   .menu{grid-template-columns:1fr}.menu figure{display:none}
   .citta .row{grid-template-columns:1fr auto}.citta .row span:nth-child(2){display:none}
   .citta .info{margin:5vh var(--m) 0;max-width:none}
-  .rete .stage{height:auto;padding:calc(var(--navh) + 8vh) var(--m) 10vh}
-  .rete .left,.rete .big,.rete .txt a,.rete .map{position:relative;left:auto;top:auto;width:auto}
-  .rete .num{height:auto;margin-bottom:2vh}.rete .num b{font-size:22vw}.rete .num span{font-size:7vw}
-  .rete .big{font-size:7vw;margin:5vh 0 3vh;max-width:none}
-  .rete .map{width:100%;height:auto;aspect-ratio:610/793;margin-top:6vh}
+  .sol,.vid,.srv,.rete{height:auto;padding:calc(var(--navh) + 8vh) var(--m) 10vh;overflow:hidden}
+  .sol h2,.sol .eco,.sol .lab,.sol .tx,.vid .sm,.vid h2,.vid .lab,.vid .tx,.vid .big,.srv h2,.srv .im,.srv .card,.rete .nums,.rete .map,.rete .rlab,.roster,.faq{position:relative;left:auto!important;top:auto!important;right:auto;width:auto!important;height:auto}
+  .sol .side{display:none}
+  .sol h2,.srv h2{font-size:24vw;margin-bottom:8vh}
+  .sol .eco{width:62vw!important;margin-bottom:6vh}
+  .sol .lab,.vid .lab{display:block;margin-bottom:2vh}
+  .vid .sm{width:60vw!important;aspect-ratio:336/307;margin-bottom:5vh}
+  .vid h2{font-size:10vw;margin-bottom:5vh}
+  .vid .big{margin:6vh calc(-1 * var(--m)) 0;aspect-ratio:1400/809}
+  .srv{display:flex;flex-direction:column;gap:3vh}
+  .srv .im{aspect-ratio:4/5;margin-top:4vh}
+  .srv .card h3{font-size:9vw}.srv .card .tx{width:auto;margin-top:2vh}
+  .rete .nums{grid-template-columns:1fr;gap:4vh}.rete .nums b{font-size:40vw}.rete .nums span{margin-top:1vh}
+  .rete .map{aspect-ratio:1397/1076;margin:8vh 0 6vh}
+  .rete .rlab{display:block;margin-bottom:2vh}
+  .roster{margin:0 calc(-1 * var(--m)) 8vh}.roster figure{width:60vw}.roster .ph{height:75vw}
+  .faq{grid-template-columns:1fr;gap:3vh}.faq h2{font-size:9vw;width:auto}.faq .a p{width:auto}
   .pin{width:7vw;height:7.4vw}
-  .vicino{height:100svh}
-  .vicino .t{width:86vw;height:auto;padding:7vw 5vw}.vicino .t h2{font-size:11vw;width:auto}
-  .sv-stage{height:auto;padding:calc(var(--navh) + 6vh) var(--m) 8vh}
-  .sv-wrap{position:static;transform:none;height:auto}
-  .sv-nav,.sv-ph,.sv-side{display:none}
-  .sv-lab-m{display:block;margin-bottom:6vw}.sv-lab-m::before{content:"";display:inline-block;width:8px;height:8px;background:var(--arancio);margin-right:8px;vertical-align:1px}
-  .sv-body{position:static;width:auto;gap:9vh}
-  .sv-item{grid-area:auto;visibility:visible}
-  .sv-item h3{font-size:13vw}.sv-item .d,.sv-item ul{width:auto}
-  .sv-item ul{margin-top:5vw}.sv-item .d{margin-top:4vw}.sv-item li{padding:3vw 0}.sv-item .meta{margin-top:6vw;gap:4vw}
-  .sv-item::after{content:"";display:block;aspect-ratio:4/5;margin-top:6vw;background:var(--ph) center/cover}
   .ctas a{height:22vw}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -301,9 +308,9 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 </header>
 <div class="menu" id="menu" aria-hidden="true">
   <nav aria-label="Menu principale">
-    <a href="#rete"><span>01</span>La rete</a>
-    <a href="#vicino"><span>02</span>Da vicino</a>
-    <a href="#servizi"><span>03</span>Servizi</a>
+    <a href="#soluzione"><span>01</span>Perché noi</a>
+    <a href="#servizi"><span>02</span>Servizi</a>
+    <a href="#rete"><span>03</span>La rete</a>
     <a href="#ctas" data-open-panel><span>04</span>Contatti</a>
   </nav>
   <figure><img src="img/menu.jpg" alt=""></figure>
@@ -328,20 +335,39 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   <span class="mono hint" aria-hidden="true">Trascina le città</span>
 </section>
 
+<section class="sol" id="soluzione" data-bg="prugna">
+  <h2 aria-label="Voce del posto (vera)"><span class="ln"><span>Voce</span></span><span class="ln"><span>del posto</span></span><span class="ln"><span>(vera)</span></span></h2>
+  <span class="mono side l" aria-hidden="true">racconta</span><span class="mono side r" aria-hidden="true">la tua storia</span>
+  <div class="eco" id="solEco"><i></i><i></i><figure><img src="img/sol.jpg" alt="Una creator del posto"></figure></div>
+  <span class="mono lab">perché funziona</span>
+  <div class="tx"><p>Ci fidiamo di chi conosciamo: il vicino, il barista, chi vive in fondo alla via. Per questo scegliamo un creator della tua zona, che parla come i tuoi clienti.</p><p>Niente set e niente spot: un telefono, la tua attività e qualcuno del posto che la racconta a modo suo.</p></div>
+</section>
+
+<section class="vid" id="video" data-bg="lilla">
+  <figure class="sm"><img src="img/vid-small.jpg" alt="Una creator riprende con il telefono"></figure>
+  <h2 class="st">Ecco come nasce un video di Laaaud</h2>
+  <span class="mono lab">il servizio</span>
+  <p class="tx">Dalla prima chiamata al video pubblicato: un creator del posto viene da te, gira in una giornata e ti consegna contenuti pronti per i tuoi canali.</p>
+  <a href="#video" class="big" data-tip data-tip-label="Presto online" aria-label="Guarda il video del servizio"><img src="img/vid-poster.jpg" alt=""><span class="mono play">guarda</span></a>
+</section>
+
+<section class="srv" id="servizi" data-bg="bianco" aria-label="Servizi">
+  <h2><span class="ln"><span><span class="n"><i aria-hidden="true">3</i>3</span></span></span><span class="ln"><span>servizi</span></span></h2>
+  <figure class="im" style="left:1.39vw;top:49.17vw;width:33.23vw;height:49.28vw"><img src="img/sv-a.jpg" alt="Un creator al ristorante con il telefono"></figure>
+  <article class="card" style="left:36.74vw;top:49.17vw"><h3 class="st">Creator del posto, direttamente da te</h3><p class="tx">Un creator della tua zona viene da te, gira sul posto in una giornata e ti consegna i video pronti per i tuoi canali. Tu continui a lavorare.</p><button class="mono more" data-sv="0">scopri di più</button></article>
+  <figure class="im" style="left:37.01vw;top:82.43vw;width:29.7vw;height:29.3vw"><img src="img/sv-b.jpg" alt="Una fiorista nella sua bottega"></figure>
+  <article class="card" style="left:37.01vw;top:113.68vw"><h3 class="st">Il protagonista dei tuoi video sei tu</h3><p class="tx">Ci metti la faccia tu, noi ti affianchiamo in tutto: format, testi, riprese, montaggio e gestione del canale. Dall’idea al video pubblicato.</p><button class="mono more" data-sv="1">scopri di più</button></article>
+  <figure class="im" style="left:68.91vw;top:82.43vw;width:29.7vw;height:49.28vw"><img src="img/sv-c.jpg" alt="Una creator in libreria con il telefono"></figure>
+  <article class="card" style="left:68.91vw;top:133.24vw"><h3 class="st">I tuoi prodotti raccontati ovunque</h3><p class="tx">Ci affidi i prodotti, li spediamo ai creator in tutta Italia e loro li raccontano a casa loro: tutorial e recensioni vere, regione per regione.</p><button class="mono more" data-sv="2">scopri di più</button></article>
+</section>
+
 <section class="rete" id="rete" data-bg="prugna">
-  <div class="stage" id="reteStage">
-    <div class="left">
-      <div class="nums">
-        <div class="num"><b data-to="20">20</b><span>regioni</span></div>
-        <div class="num"><b data-to="200">200</b><span>comuni</span></div>
-        <div class="num"><b data-to="300">300</b><span>creator</span></div>
-      </div>
-      <div class="txt">
-        <p class="big">Dal paese alla grande città, il tuo progetto arriva dove serve.</p>
-        <a href="#ctas" data-open-panel>Trova il creator della tua zona →</a>
-      </div>
-    </div>
-    <div class="map" id="map">
+  <div class="nums">
+    <div><b data-to="200">200</b><span class="mono">comuni</span></div>
+    <div><b data-to="20">20</b><span class="mono">regioni</span></div>
+    <div><b data-to="300">300</b><span class="mono">creator</span></div>
+  </div>
+  <div class="map"><div class="mapin" id="map">
       <img src="img/italy.svg" alt="Mappa d’Italia con i creator Laaaud">
       <div class="pin" style="left:43.6%;top:4.1%"><img src="img/p1.jpg" alt=""></div>
       <div class="pin" style="left:51.1%;top:5.1%"><img src="img/p4.jpg" alt=""></div>
@@ -387,61 +413,27 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
       <div class="pin" style="left:80.8%;top:69.6%"><img src="img/p4.jpg" alt=""></div>
       <div class="pin" style="left:61.3%;top:81.2%"><img src="img/p7.jpg" alt=""></div>
       <div class="pin" style="left:59.6%;top:85.7%"><img src="img/p2.jpg" alt=""></div>
-    </div>
-  </div>
-</section>
-
-<section class="vicino" id="vicino" data-bg="prugna" data-tip data-tip-label="Muovi il mouse">
-  <div data-trail class="trail">
-    <div data-trail-set class="trail__set"><div class="trail__list">
-      <div data-trail-item class="trail__item"><div class="trail__card"><img src="img/p5.jpg" loading="eager" alt="" class="trail__img"></div></div>
-      <div data-trail-item class="trail__item"><div class="trail__card"><img src="img/p3.jpg" loading="eager" alt="" class="trail__img"></div></div>
-      <div data-trail-item class="trail__item"><div class="trail__card"><img src="img/p6.jpg" loading="eager" alt="" class="trail__img"></div></div>
-      <div data-trail-item class="trail__item"><div class="trail__card"><img src="img/p8.jpg" loading="eager" alt="" class="trail__img"></div></div>
-      <div data-trail-item class="trail__item"><div class="trail__card"><img src="img/p4.jpg" loading="eager" alt="" class="trail__img"></div></div>
-      <div data-trail-item class="trail__item"><div class="trail__card"><img src="img/p7.jpg" loading="eager" alt="" class="trail__img"></div></div>
-      <div data-trail-item class="trail__item"><div class="trail__card"><img src="img/p2.jpg" loading="eager" alt="" class="trail__img"></div></div>
-      <div data-trail-item class="trail__item"><div class="trail__card"><img src="img/p1.jpg" loading="eager" alt="" class="trail__img"></div></div>
-    </div></div>
-  </div>
-  <div class="t">
-    <i class="bk" aria-hidden="true"></i><i class="bk" aria-hidden="true"></i><i class="bk" aria-hidden="true"></i>
-    <h2>Da vicino e’ tutta un’altra storia.</h2>
-  </div>
-</section>
-
-<section class="servizi" id="servizi" data-bg="crema" aria-label="Servizi">
-  <div class="sv-stage" id="svStage"><div class="sv-side" aria-hidden="true"></div><div class="sv-wrap">
-    <nav class="sv-nav" aria-label="Servizi">
-      <span class="mono sv-lab">servizi:</span>
-      <button class="on"><b>01</b>Sul territorio</button>
-      <button><b>02</b>Protagonista</button>
-      <button><b>03</b>Campioni</button>
-      <div class="sv-bar"><i id="svBar"></i></div>
-    </nav>
-    <span class="mono sv-lab sv-lab-m" aria-hidden="true">servizi:</span>
-    <div class="sv-body">
-      <article class="sv-item on" style="--ph:url(img/sv1.jpg)">
-        <span class="split"><h3>Creator sul territorio</h3></span>
-        <span class="split"><p class="d">Un creator della tua zona viene da te, gira sul posto e ti consegna i contenuti pronti. Tu continui a lavorare.</p></span>
-        <ul><li>Creator scelto nella tua zona</li><li>Riprese sul posto, in una giornata</li><li>Video pronti per i tuoi canali</li></ul>
-        <div class="meta"><a  href="#ctas" class="pill" data-open-panel><span class="pill__bg"></span><span class="pill__hover is--first"></span><span class="pill__hover is--second"></span><span class="pill__text">let’s start</span></a><span>a partire da € —</span></div>
-      </article>
-      <article class="sv-item" style="--ph:url(img/sv2.jpg)">
-        <span class="split"><h3>Diventa il protagonista</h3></span>
-        <span class="split"><p class="d">Ci metti la faccia tu. Noi ti affianchiamo in tutto, dall’idea al canale.</p></span>
-        <ul><li>Format e testi su misura</li><li>Riprese e montaggio</li><li>Gestione del tuo canale</li></ul>
-        <div class="meta"><a  href="#ctas" class="pill" data-open-panel><span class="pill__bg"></span><span class="pill__hover is--first"></span><span class="pill__hover is--second"></span><span class="pill__text">let’s start</span></a><span>a partire da € —</span></div>
-      </article>
-      <article class="sv-item" style="--ph:url(img/p7.jpg)">
-        <span class="split"><h3>Gestione campioni</h3></span>
-        <span class="split"><p class="d">Ci affidi i prodotti, li mandiamo ai creator in tutta Italia e loro li raccontano a casa loro.</p></span>
-        <ul><li>Creator scelti per zona</li><li>Spedizioni e logistica</li><li>Contenuti da tutta Italia</li></ul>
-        <div class="meta"><a  href="#ctas" class="pill" data-open-panel><span class="pill__bg"></span><span class="pill__hover is--first"></span><span class="pill__hover is--second"></span><span class="pill__text">let’s start</span></a><span>a partire da € —</span></div>
-      </article>
-    </div>
-    <div class="sv-ph" aria-hidden="true"><figure class="sv-card"><i class="bgc"></i><span class="im"><img src="img/sv1.jpg" alt=""></span></figure><figure class="sv-card"><i class="bgc"></i><span class="im"><img src="img/sv2.jpg" alt=""></span></figure><figure class="sv-card"><i class="bgc"></i><span class="im"><img src="img/p7.jpg" alt=""></span></figure></div>
   </div></div>
+  <span class="mono rlab">I creator del club:</span>
+  <div class="roster" id="roster"><div class="track">
+    <figure><div class="ph"><img src="img/ro1.jpg" alt=""></div><figcaption class="mono">Nome Cognome • Club Lombardia</figcaption></figure>
+    <figure><div class="ph"><img src="img/p3.jpg" alt=""></div><figcaption class="mono">Nome Cognome • Club Piemonte</figcaption></figure>
+    <figure><div class="ph"><img src="img/ro3.jpg" alt=""></div><figcaption class="mono">Nome Cognome • Club Lazio</figcaption></figure>
+    <figure><div class="ph"><img src="img/ro4.jpg" alt=""></div><figcaption class="mono">Nome Cognome • Club Piemonte</figcaption></figure>
+    <figure><div class="ph"><img src="img/p5.jpg" alt=""></div><figcaption class="mono">Nome Cognome • Club Puglia</figcaption></figure>
+    <figure><div class="ph"><img src="img/p8.jpg" alt=""></div><figcaption class="mono">Nome Cognome • Club Sicilia</figcaption></figure>
+    <figure><div class="ph"><img src="img/p6.jpg" alt=""></div><figcaption class="mono">Nome Cognome • Club Veneto</figcaption></figure>
+  </div></div>
+  <div class="faq">
+    <h2 class="st">Domande ricevute spesso.</h2>
+    <ul>
+      <li class="on"><button aria-expanded="true">Quanto costa un video?<b aria-hidden="true">+</b></button><div class="a"><p>Per le piccole attività c’è un prezzo di partenza chiaro; per i progetti più grandi lo costruiamo su misura.</p></div></li>
+      <li><button aria-expanded="false">In quanto tempo arriva?<b aria-hidden="true">+</b></button><div class="a"><p>Dalle riprese alla consegna passano pochi giorni: i tempi esatti li fissiamo insieme, progetto per progetto.</p></div></li>
+      <li><button aria-expanded="false">Come scegliete il creator?<b aria-hidden="true">+</b></button><div class="a"><p>Guardiamo la tua zona, il tuo settore e il tono che cerchi, e ti proponiamo chi conosce già i tuoi clienti.</p></div></li>
+      <li><button aria-expanded="false">Posso usare i video per la pubblicità?<b aria-hidden="true">+</b></button><div class="a"><p>Sì: con i video ricevi anche i diritti per usarli sui tuoi canali e nelle campagne.</p></div></li>
+      <li><button aria-expanded="false">Lavorate anche nella mia città?<b aria-hidden="true">+</b></button><div class="a"><p>La rete copre 20 regioni e continua a crescere: scrivici e ti diciamo chi c’è vicino a te.</p></div></li>
+    </ul>
+  </div>
 </section>
 
 <section class="ctas" id="ctas">
@@ -475,6 +467,20 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
       <button  class="pill" type="submit"><span class="pill__bg"></span><span class="pill__hover is--first"></span><span class="pill__hover is--second"></span><span class="pill__text">invia</span></button>
       <p class="ok" id="ok" role="status">Grazie! È una demo: il modulo non invia ancora nulla.</p>
     </form>
+  </div>
+</div>
+
+<div class="panel" id="svPanel" aria-hidden="true">
+  <div class="veil" data-close></div>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="svTitle">
+    <button class="close" data-close aria-label="Chiudi">×</button>
+    <span class="mono" id="svLab">Servizio 01</span>
+    <h3 id="svTitle"></h3>
+    <p id="svText"></p>
+    <span class="mono">cosa ottieni</span>
+    <ul class="sv-list" id="svList"></ul>
+    <p class="sv-price" id="svPrice"></p>
+    <a href="#ctas" class="pill" data-open-panel><span class="pill__bg"></span><span class="pill__hover is--first"></span><span class="pill__hover is--second"></span><span class="pill__text">let’s start</span></a>
   </div>
 </div>
 
@@ -517,20 +523,6 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     tl.to(bar, {scaleX: 1, duration: tl.labels.impact, ease: 'power2.inOut'}, 0).to(track, {autoAlpha: 0}, 'impact+=0.4').set(root, {display: 'none'});
   }
 
-    function initTrail() {
-    const area = $('[data-trail]'); const items = $$('[data-trail-item]', area); if (!items.length) return;
-    let index = 0, lastX = null, lastY = null; const step = () => items[0].getBoundingClientRect().width * .5 || 60;
-    const spawn = (x, y) => { const c = items[index].cloneNode(true); c.style.left = x + 'px'; c.style.top = y + 'px';
-      c.setAttribute('data-trail-item', 'hidden'); area.appendChild(c); void c.getBoundingClientRect(); c.setAttribute('data-trail-item', 'visible');
-      setTimeout(() => c.setAttribute('data-trail-item', 'transition-out'), 400); setTimeout(() => c.remove(), 1200);
-      index = (index + 1) % items.length; lastX = x; lastY = y; };
-    const move = (cx, cy) => { const r = area.getBoundingClientRect(), x = cx - r.left, y = cy - r.top;
-      if (x < 0 || y < 0 || x > r.width || y > r.height) { lastX = lastY = null; return; }
-      if (lastX === null) return spawn(x, y); if (Math.hypot(x - lastX, y - lastY) >= step()) spawn(x, y); };
-    area.parentElement.addEventListener('mousemove', e => move(e.clientX, e.clientY));
-    area.parentElement.addEventListener('touchmove', e => { const t = e.touches[0]; if (t) move(t.clientX, t.clientY); }, {passive: true});
-  }
-
     const menu = $('#menu'), menuBtn = $('#menuBtn');
   const toggleMenu = open => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); menuBtn.textContent = open ? 'CHIUDI' : 'MENU';
     if (G && !reduce) { gsap.to(menu, {clipPath: open ? 'inset(0 0 0% 0)' : 'inset(0 0 100% 0)', duration: .9, ease: 'power4.inOut'}); if (open) gsap.from('.menu nav a', {yPercent: 100, opacity: 0, duration: 1, stagger: .05, ease: 'expo.out', delay: .3}); }
@@ -546,6 +538,26 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   $$('[data-close]', panel).forEach(b => b.addEventListener('click', () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); }));
   addEventListener('keydown', e => { if (e.key === 'Escape') { panel.classList.remove('open'); toggleMenu(false); } });
   $('#form').addEventListener('submit', e => { e.preventDefault(); $('#ok').classList.add('show'); });
+
+  const SV = [
+    {t: 'Creator del posto, direttamente da te', d: 'Un creator della tua zona viene da te, gira sul posto in una giornata e ti consegna i video pronti per i tuoi canali. Tu continui a lavorare.', l: ['Creator scelto nella tua zona', 'Riprese sul posto, in una giornata', 'Video pronti per i tuoi canali'], p: 'a partire da € —'},
+    {t: 'Il protagonista dei tuoi video sei tu', d: 'Ci metti la faccia tu, noi ti affianchiamo in tutto: format, testi, riprese, montaggio e gestione del canale.', l: ['Format e testi su misura', 'Riprese e montaggio', 'Gestione del tuo canale'], p: ''},
+    {t: 'I tuoi prodotti raccontati ovunque', d: 'Ci affidi i prodotti, li spediamo ai creator in tutta Italia e loro li raccontano a casa loro.', l: ['Creator scelti per zona', 'Spedizioni e logistica', 'Tutorial e recensioni da tutta Italia'], p: ''}];
+  const svPanel = $('#svPanel');
+  const closeSv = () => { svPanel.classList.remove('open'); svPanel.setAttribute('aria-hidden', 'true'); };
+  $$('[data-sv]').forEach(b => b.addEventListener('click', () => { const k = +b.dataset.sv, v = SV[k];
+    $('#svLab').textContent = 'Servizio 0' + (k + 1); $('#svTitle').textContent = v.t; $('#svText').textContent = v.d;
+    $('#svList').innerHTML = v.l.map(x => `<li>${x}</li>`).join(''); $('#svPrice').textContent = v.p;
+    svPanel.classList.add('open'); svPanel.setAttribute('aria-hidden', 'false'); }));
+  $$('[data-close]', svPanel).forEach(b => b.addEventListener('click', closeSv));
+  $$('[data-open-panel]', svPanel).forEach(b => b.addEventListener('click', closeSv));
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeSv(); });
+  $('#video .big').addEventListener('click', e => e.preventDefault());
+  $$('.faq li').forEach(li => { const btn = $('button', li), a = $('.a', li);
+    btn.addEventListener('click', () => { const open = !li.classList.contains('on');
+      $$('.faq li.on').forEach(o => { if (o === li) return; o.classList.remove('on'); $('button', o).setAttribute('aria-expanded', 'false'); if (G) gsap.fromTo($('.a', o), {height: $('.a', o).scrollHeight}, {height: 0, duration: .5, ease: 'expo.out'}); });
+      li.classList.toggle('on', open); btn.setAttribute('aria-expanded', open);
+      if (G) gsap.fromTo(a, {height: open ? 0 : a.scrollHeight}, {height: open ? a.scrollHeight : 0, duration: .6, ease: 'expo.out', onComplete: () => { a.style.height = open ? 'auto' : ''; ScrollTrigger.refresh(); }}); }); });
 
     const fitCtas = () => { const as = $$('.ctas a'); as.forEach(a => a.style.fontSize = ''); let f = Infinity;
     as.forEach(a => { const t = $('.t', a), c = $('.cube', a), cs = getComputedStyle(a); const avail = a.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - c.offsetWidth - (parseFloat(cs.columnGap) || 0); f = Math.min(f, parseFloat(cs.fontSize) * Math.min(1, avail * .96 / t.scrollWidth)); });
@@ -698,7 +710,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     }, { passive: true });
   }
 
-  initLoader(); initTrail(); initFootWord();
+  initLoader(); initFootWord();
   if (G && typeof ScrambleTextPlugin !== 'undefined') { gsap.registerPlugin(ScrambleTextPlugin); initTip(); }
   if (G && matchMedia('(hover: hover)').matches) initDot();
   if (!G) { fitCtas(); initCities(); return; }
@@ -730,18 +742,6 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     tl.fromTo(photo, {autoAlpha: 1, scale: .7, transformOrigin: '50% 100%'}, {scale: 1, duration: .9}, .6 + echoes.length * .08);
   });
 
-    const svItems = $$('.sv-item'), svBtns = $$('.sv-nav button'), svCards = $$('.sv-card');
-  const slot = r => ({x: `${-r * 6}%`, y: `${r * 2}%`, scale: 1 - r * .06, rotation: -r * 1.2, zIndex: 3 - r});
-  svCards.forEach((c, i) => gsap.set(c, {...slot(i), transformOrigin: '0% 50%'}));
-  let svK = 0;
-  function svSet(k) { if (k === svK) return; const prevK = svK; svK = k;
-    svItems.forEach((it, i) => it.classList.toggle('on', i === k)); svBtns.forEach((b, i) => b.classList.toggle('on', i === k));
-    svCards.forEach((c, i) => { const r = (i - k + 3) % 3, pr = (i - prevK + 3) % 3;
-      if (pr === 0 && r !== 0) gsap.timeline().to(c, {x: '55%', y: '8%', rotation: 8, duration: .35, ease: 'power2.in', overwrite: true}).set(c, {zIndex: 3 - r}).to(c, {...slot(r), duration: .6, ease: 'expo.out'});
-      else gsap.to(c, {...slot(r), duration: .7, ease: 'expo.out', delay: .12, overwrite: true}); });
-    gsap.fromTo($$('.split > *', svItems[k]), {yPercent: 105}, {yPercent: 0, duration: .9, stagger: .06, ease: 'expo.out', overwrite: true});
-    gsap.fromTo($$('li, .meta', svItems[k]), {y: 24, opacity: 0}, {y: 0, opacity: 1, duration: .8, stagger: .05, ease: 'expo.out', delay: .15, overwrite: true}); }
-
     big.addEventListener('mouseenter', () => { if (reduce) return; gsap.fromTo(big.firstElementChild, {rotation: 0, x: 0}, {keyframes: {rotation: [-1.6, 1.4, -1, .8, -.4, 0], x: [-8, 7, -5, 4, -2, 0]}, duration: .6, ease: 'none', overwrite: 'auto'}); });
 
   const mm = gsap.matchMedia();
@@ -758,16 +758,13 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
       .to({}, {duration: .3});
 
         const pins = $$('#map .pin');
+    const r = gsap.timeline({scrollTrigger: {trigger: '#rete', start: D ? 'top 70%' : 'top 80%', end: 'top 5%', scrub: .6}});
+    $$('.rete .nums b').forEach((b, k) => { const o = {v: 0}; b.textContent = '0'; r.to(o, {v: +b.dataset.to, duration: .9, ease: 'none', onUpdate: () => b.textContent = Math.round(o.v)}, k * .12); });
+    gsap.from(pins, {scale: 0, y: 30, opacity: 0, transformOrigin: '50% 100%', stagger: {amount: 1.1, from: 'random'}, duration: .5, ease: 'back.out(2)', scrollTrigger: {trigger: '.rete .map', start: 'top 70%'}});
     if (D) {
-      const r = gsap.timeline({scrollTrigger: {trigger: '#rete', start: 'top 80%', end: 'top 15%', scrub: .6}});
-      r.from(pins, {scale: 0, y: 30, opacity: 0, transformOrigin: '50% 100%', stagger: {amount: 1.1, from: 'random'}, duration: .35, ease: 'back.out(2)'}, 0);
-      $$('.rete .num b').forEach((b, k) => { const o = {v: 0}; b.textContent = '0'; r.to(o, {v: +b.dataset.to, duration: .9, ease: 'none', onUpdate: () => b.textContent = Math.round(o.v)}, k * .15); });
-    } else gsap.from(pins, {scale: 0, opacity: 0, stagger: {amount: .9, from: 'random'}, duration: .5, ease: 'back.out(2)', scrollTrigger: {trigger: '#map', start: 'top 70%'}});
-
-        if (D) {
-      const st = ScrollTrigger.create({trigger: '#svStage', start: 'top top', end: '+=240%', pin: true, scrub: true,
-        onUpdate: s => { gsap.set('#svBar', {scaleX: s.progress}); svSet(Math.min(2, Math.floor(s.progress * 3))); }});
-      svBtns.forEach((b, i) => b.onclick = () => { const y = st.start + (i + .5) / 3 * (st.end - st.start); lenis ? lenis.scrollTo(y, {duration: 1.2}) : scrollTo({top: y, behavior: 'smooth'}); });
+      $$('.srv .im img').forEach((im, k) => gsap.fromTo(im, {yPercent: -5}, {yPercent: 5, ease: 'none', scrollTrigger: {trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true}}));
+      gsap.fromTo('.vid .big img', {scale: 1.15}, {scale: 1, ease: 'none', scrollTrigger: {trigger: '.vid .big', start: 'top bottom', end: 'bottom bottom', scrub: true}});
+      gsap.fromTo('.vid .big', {clipPath: 'inset(6% 8% 6% 8%)'}, {clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: {trigger: '.vid .big', start: 'top 95%', end: 'top 25%', scrub: true}});
     }
   });
 
@@ -781,21 +778,31 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   gsap.fromTo('#citta', {borderRadius: '28px 28px 0 0'}, {borderRadius: '0px 0px 0 0', ease: 'none', scrollTrigger: {...exitST}});
   gsap.from('#citta .info', {y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: {trigger: '#citta', start: 'top 45%'}});
 
-    const C = {crema: '#FFF1E0', prugna: '#220227'};
+    const C = {crema: '#FFF1E0', prugna: '#220227', lilla: '#A981F2', bianco: '#FFFFFF'};
   const secs = $$('[data-bg]');
-  secs.forEach((sec, k) => { if (!k) return;
-    const a = C[secs[k - 1].dataset.bg], b = C[sec.dataset.bg]; if (a === b) return;
-    const paint = c => { document.body.style.backgroundColor = c; };
-    if (k === 1 || sec.id === 'rete') {
-      ScrollTrigger.create({trigger: sec, start: 'top top', onEnter: () => document.body.style.backgroundColor = b, onLeaveBack: () => document.body.style.backgroundColor = a}); return; }
-    ScrollTrigger.create({trigger: sec, start: 'top 55%', end: 'top 20%', onUpdate: st => paint(gsap.utils.interpolate(a, b, st.progress)), onLeave: () => paint(b), onLeaveBack: () => paint(a)});
-    const inner = {servizi: '.sv-nav, .sv-body, .sv-ph'}[sec.id];
-    if (inner) gsap.fromTo(inner, {y: 90, opacity: 0}, {y: 0, opacity: 1, ease: 'power2.out', stagger: .05, immediateRender: true, scrollTrigger: {trigger: sec, start: 'top 60%', end: 'top 15%', scrub: true}}); });
+  secs.forEach((sec, k) => { if (!k) return; const a = C[secs[k - 1].dataset.bg], b = C[sec.dataset.bg]; if (a === b) return;
+    ScrollTrigger.create({trigger: sec, start: 'top top', onEnter: () => document.body.style.backgroundColor = b, onLeaveBack: () => document.body.style.backgroundColor = a}); });
 
-    const bk = {trigger: '#vicino', start: 'top 70%', end: 'top 10%', scrub: .6, invalidateOnRefresh: true};
-  gsap.set('.vicino .t .bk', {x: 0, y: 0, rotation: .6});
-  gsap.to('.vicino .t .bk:nth-child(1)', {x: () => -vw(2.2), y: () => vw(2.2), rotation: 3, ease: 'power2.out', scrollTrigger: bk});
-  gsap.to('.vicino .t .bk:nth-child(2)', {x: () => -vw(1.1), y: () => vw(1.1), rotation: -1.5, ease: 'power2.out', scrollTrigger: {...bk}});
+  const rise = (el, trig, extra = {}) => gsap.fromTo(el, {yPercent: 110}, {yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .08, ...extra, scrollTrigger: {trigger: trig, start: 'top 75%'}});
+  rise('.sol h2 .ln > span', '.sol h2');
+  rise('.srv h2 .ln > span', '.srv h2');
+  gsap.fromTo('.srv h2 .n i', {x: 0, y: 0}, {x: () => -vw(.7), y: () => -vw(.5), duration: 1, ease: 'expo.out', delay: .5, scrollTrigger: {trigger: '.srv h2', start: 'top 75%'}});
+  gsap.from('.sol .side', {y: 20, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, scrollTrigger: {trigger: '.sol h2', start: 'top 60%'}});
+  const eco = $$('#solEco > *'); gsap.set(eco, {x: 0, y: 0});
+  gsap.timeline({scrollTrigger: {trigger: '#solEco', start: 'top 80%'}})
+    .from(eco, {yPercent: 40, duration: 1.1, ease: 'expo.out', stagger: .07})
+    .to(eco[1], {x: () => vw(.24), y: () => vw(.27), duration: .8, ease: 'expo.out'}, .5)
+    .to(eco[2], {x: () => vw(.625), y: () => vw(.64), duration: .8, ease: 'expo.out'}, .5);
+  $$('.sol .lab, .sol .tx, .vid .lab, .vid .tx, .vid h2, .vid .sm, .srv .card, .rete .rlab, .faq').forEach(el => gsap.from(el, {y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: el, start: 'top 85%'}}));
+
+  const track = $('#roster .track');
+  if (track) { track.append(...$$('figure', track).map(f => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); return c; }));
+    let x = 0, half = 0, speed = .5, drag = null; const meas = () => half = track.scrollWidth / 2; meas(); addEventListener('resize', meas);
+    const ro = $('#roster'); ro.addEventListener('mouseenter', () => speed = 0); ro.addEventListener('mouseleave', () => { speed = .5; drag = null; });
+    ro.addEventListener('pointerdown', e => { drag = e.clientX; ro.style.cursor = 'grabbing'; });
+    addEventListener('pointerup', () => { drag = null; ro.style.cursor = ''; });
+    ro.addEventListener('pointermove', e => { if (drag === null) return; x += e.clientX - drag; drag = e.clientX; });
+    gsap.ticker.add(() => { x -= speed; if (x <= -half) x += half; if (x > 0) x -= half; track.style.transform = `translateX(${x}px)`; }); }
 
     gsap.from('.ctas a', {xPercent: k => k ? 8 : -8, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: {trigger: '.ctas', start: 'top 85%'}});
   $$('[data-fp]').forEach(el => { const tl = gsap.timeline({scrollTrigger: {trigger: el, start: 'clamp(top bottom)', end: 'clamp(top top)', scrub: true}});
