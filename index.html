@@ -116,15 +116,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .vid .big{position:absolute;left:1.39vw;top:45.62vw;width:97.24vw;height:56.21vw;overflow:hidden;display:block;cursor:pointer}
 .vid .big img{will-change:transform}
 
-.srv{position:relative;z-index:2;background:#fff;height:177.4vw}
+.srv{position:relative;z-index:2;background:#fff;height:170.5vw}
 .srv h2{position:absolute;left:20.73vw;top:7.83vw;width:58.54vw;text-align:center;font-family:var(--display);font-weight:400;font-size:18.43vw;line-height:.81;letter-spacing:-.02em}
 .srv h2 .n{color:var(--arancio);display:inline-block;position:relative;isolation:isolate}
 .srv h2 .n i{position:absolute;left:0;top:0;color:var(--lilla);font-style:normal;z-index:-1}
 .srv .im{position:absolute;overflow:hidden}
 .srv .im img{will-change:transform;height:112%;margin-top:-6%}
 .srv .card{position:absolute;width:25.3vw}
-.srv .card h3{font-size:3.06vw}
-.srv .card .tx{margin-top:1.11vw;width:21.97vw;font-size:max(15px,1.39vw);opacity:.6}
+.srv .card h3{font-size:clamp(26px,2.78vw,46px)}
+.srv .card .tx{margin-top:1.11vw;width:21.97vw;font-size:clamp(15px,1.39vw,22px);opacity:.6}
 .more{margin-top:1.11vw;display:inline-flex;align-items:center;height:max(40px,3.58vw);padding:0 max(14px,1.32vw);border:1px solid var(--prugna);transition:background .4s,color .4s;white-space:nowrap}
 .more:hover{background:var(--prugna);color:#fff}
 
@@ -351,7 +351,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
 <section class="srv" id="servizi" data-bg="bianco" aria-label="Servizi">
   <h2><span class="ln"><span><span class="n"><i aria-hidden="true">3</i>3</span></span></span><span class="ln"><span>servizi</span></span></h2>
-  <figure class="im" style="left:1.39vw;top:49.17vw;width:33.23vw;height:49.28vw"><img src="img/sv-a.jpg" alt="Un creator al ristorante con il telefono"></figure>
+  <figure class="im" style="left:2.11vw;top:49.17vw;width:33.23vw;height:46.41vw"><img src="img/sv-a.jpg" alt="Un creator al ristorante con il telefono"></figure>
   <article class="card" style="left:36.74vw;top:49.17vw"><h3 class="st">Creator del posto, direttamente da te</h3><p class="tx">Un creator della tua zona viene da te, gira sul posto in una giornata e ti consegna i video pronti per i tuoi canali. Tu continui a lavorare.</p><button class="mono more" data-sv="0">scopri di più</button></article>
   <figure class="im" style="left:37.01vw;top:82.43vw;width:29.7vw;height:29.3vw"><img src="img/sv-b.jpg" alt="Una fiorista nella sua bottega"></figure>
   <article class="card" style="left:37.01vw;top:113.68vw"><h3 class="st">Il protagonista dei tuoi video sei tu</h3><p class="tx">Ci metti la faccia tu, noi ti affianchiamo in tutto: format, testi, riprese, montaggio e gestione del canale. Dall’idea al video pubblicato.</p><button class="mono more" data-sv="1">scopri di più</button></article>
