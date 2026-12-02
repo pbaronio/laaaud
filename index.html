@@ -147,8 +147,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .fl path:last-child{fill:var(--arancio);transition:fill .4s}
 .fg.on .fl path:first-child{stroke:var(--prugna)}
 .fg.on .fl path:last-child{fill:var(--prugna)}
-.mhint{position:absolute;left:0;bottom:-3vw;color:rgba(255,241,224,.6);transition:opacity .4s}
-.mhint.off{opacity:0}
 .rpop{position:absolute;left:0;top:0;z-index:5;width:max(190px,14.4vw);transform:translate(-50%,-100%);visibility:hidden;pointer-events:none}
 .rpop.below{transform:translate(-50%,0)}
 .rpop__in{position:relative;display:block;background:var(--lilla);color:var(--prugna);padding:max(9px,.76vw);opacity:0}
@@ -295,8 +293,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   .cube{width:14vw;height:14vw}
   .cube b{font-size:7vw;border-radius:1.2vw}
   .cube b:nth-child(2){transform:rotateX(-90deg) translateZ(7vw)}
-  .mhint{bottom:-6vw}
-  .ugc__tip{width:min(78vw,320px)}
+    .ugc__tip{width:min(78vw,320px)}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -476,7 +473,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 </g></svg>
 
       <div class="rpop" id="rpop" aria-live="polite"><span class="rpop__in"><span class="rpop__top"><span class="rpop__av"></span><span class="rpop__n">+<span data-rp="n">0</span> Creator</span></span><span class="rpop__club"><span>Club</span><span data-rp="club"></span></span></span></div>
-  </div><span class="mono mhint" id="mHint">Clicca una regione</span></div>
+  </div></div>
     <div class="faq">
     <h2 class="st">Domande ricevute spesso.</h2>
     <ul>
@@ -823,7 +820,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
   function initMap() {
     const mapin = $('#map'); if (!mapin) return;
-    const svg = $('svg', mapin), pop = $('#rpop'), hint = $('#mHint');
+    const svg = $('svg', mapin), pop = $('#rpop');
     if (!svg || !pop) return;
     const NS = 'http://www.w3.org/2000/svg';
     const regs = $$('.reg', svg);
@@ -874,7 +871,6 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     const mark = id => { regs.forEach(r => { const on = r.id === id; r.classList.toggle('sel', on); r.setAttribute('aria-pressed', on); });
       $$('.fg', svg).forEach(g => g.classList.toggle('on', g.dataset.reg === id)); };
     const open = id => { const first = !shown; cur = id; shown = true; mark(id); fill(id); place(id, first);
-      if (hint) hint.classList.add('off');
       if (!G || reduce) { pop.style.visibility = 'visible'; pop.style.pointerEvents = 'auto'; inner.style.opacity = 1; return; }
       pop.style.pointerEvents = 'auto';
       if (first) { gsap.set(pop, {visibility: 'visible'}); gsap.fromTo(inner, {autoAlpha: 0, y: 14, scale: .9, transformOrigin: '50% 100%'}, {autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'expo.out', overwrite: true});
