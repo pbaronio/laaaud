@@ -16,7 +16,7 @@
   --display:"Vina Sans","Impact","Arial Narrow",sans-serif;
   --text:"ABC Areal","Helvetica Neue",Arial,sans-serif;
   --inter:"Inter",Arial,sans-serif;
-  --mono:"ABC Areal Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --mono:var(--text);
   --m:clamp(16px,1.4vw,24px);
   --navh:max(40px,7.3vw);
 }
@@ -79,7 +79,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hero .veil{position:absolute;inset:0;z-index:8;background:var(--prugna);opacity:0;pointer-events:none}
 
 .citta{position:relative;z-index:2;height:100svh;min-height:620px;background:var(--crema);border-radius:28px 28px 0 0;overflow:hidden}
-.citta .row{position:relative;z-index:3;display:grid;grid-template-columns:calc(47.08vw - 1.39vw) 1fr auto;padding:3.13vw 1.39vw 0;pointer-events:none}
+.citta .row{position:relative;z-index:3;display:grid;grid-template-columns:calc(45.2vw - 1.39vw) 1fr auto;padding:3.13vw 1.39vw 0;pointer-events:none}
 .citta .row span:nth-child(1)::before{content:"";display:inline-block;width:8px;height:8px;background:var(--arancio);margin-right:8px;vertical-align:1px}
 .citta .info{position:relative;z-index:3;margin:5.7vw var(--m) 0 45.2vw;font-size:clamp(22px,2.71vw,39px);line-height:1.1;letter-spacing:-.03em;font-weight:500;max-width:47.6vw;pointer-events:none}
 .ugc{position:relative;display:inline-block;pointer-events:auto}
