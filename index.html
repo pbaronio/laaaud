@@ -48,27 +48,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nav .menu-btn{margin-top:calc(3.05*var(--u));height:max(30px,calc(3.75*var(--u)));min-width:max(78px,calc(9.86*var(--u)));display:flex;align-items:center;justify-content:center;padding:0 .3em .12em;font-family:var(--display);font-size:max(30px,calc(3.9*var(--u)));line-height:1;letter-spacing:-.03em;background:var(--arancio);color:var(--prugna);transform:rotate(-.75deg);visibility:hidden}
 .menu{position:fixed;inset:0;z-index:90;display:grid;grid-template-columns:1fr 1fr;clip-path:inset(0 0 100% 0);pointer-events:none}
 .menu.open{pointer-events:auto}
-.menu{--mh:var(--text)}
-.menu .mh{position:relative;overflow:hidden;display:block;text-align:center;font-family:var(--text);font-weight:700;text-transform:uppercase;letter-spacing:-.045em;transition:background .6s cubic-bezier(.16,1,.3,1),color .6s cubic-bezier(.16,1,.3,1)}
-.menu .mh--l{background:var(--prugna);color:var(--lilla)}
-.menu .mh--r{background:var(--lilla);color:var(--prugna)}
-.menu .mh:hover,.menu .mh:focus-visible{color:var(--arancio)}
-.menu .mh .k{position:absolute;left:0;right:0;font-size:max(14px,calc(1.94*var(--u)));line-height:1;letter-spacing:-.03em}
-.menu .mh .t{position:absolute;left:0;right:0;display:block;font-size:calc(8.7*var(--u));line-height:.9;white-space:nowrap}
-.menu .mh .t.sm{font-size:calc(6.4*var(--u));white-space:normal;line-height:.88}
-.menu .mh--l .k{top:calc(4.6*var(--u))}.menu .mh--l .t{top:calc(6.4*var(--u))}
-.menu .mh--r .k{bottom:calc(10.9*var(--u))}.menu .mh--r .t{bottom:calc(1.4*var(--u))}
-.menu .mh--r .t.sm{bottom:calc(1.6*var(--u))}.menu .mh--r .k.sm{bottom:calc(13.4*var(--u))}
-.menu .mh--l .t.sm{top:calc(6.6*var(--u))}
-.menu .mh figure{position:absolute;left:24.7%;width:50.7%;height:53.2%;overflow:hidden;will-change:transform}
-.menu .mh--l figure{bottom:0}.menu .mh--r figure{top:0}
-.menu .mh figure img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1)}
-.menu .mh:hover figure img{transform:scale(1.07)}
-.menu .mh--l figure img{object-position:50% 40%}
-.menu{transition:grid-template-columns .8s cubic-bezier(.16,1,.3,1)}
-.menu:has(.mh--l:hover){grid-template-columns:1.1fr .9fr}.menu:has(.mh--r:hover){grid-template-columns:.9fr 1.1fr}
-.menu .mlinks{position:absolute;top:calc(1.6*var(--u));left:50%;transform:translateX(-50%);z-index:3;display:flex;gap:max(14px,calc(1.4*var(--u)));padding:calc(.7*var(--u)) calc(1.4*var(--u));background:var(--crema);color:var(--prugna);font-size:max(12px,calc(.97*var(--u)));font-weight:500;letter-spacing:0;white-space:nowrap}
-.menu .mlinks a{position:relative}.menu .mlinks a:hover{color:var(--arancio)}
+.menu nav{background:var(--arancio);padding:calc(var(--navh) + 8vh) var(--m) 6vh;display:flex;flex-direction:column;justify-content:center;gap:2vh}
+.menu nav a{font-family:var(--display);font-size:clamp(52px,calc(8*var(--u)),134px);line-height:.88;letter-spacing:-.03em;display:block}
+.menu nav a:hover{color:var(--crema)}
+.menu nav a span{font-family:var(--mono);font-size:14px}
+.menu figure{overflow:hidden}
 
 .stage{position:absolute;top:0;bottom:0;left:var(--o);right:var(--o)}
 .hero{position:sticky;top:0;z-index:1;padding-bottom:calc(9.1*var(--u))}
@@ -285,12 +269,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 @media (max-width:860px){
   .stage{display:contents}
   .nav .badge{margin-top:12px}.nav .menu-btn{margin-top:14px}
-  .menu{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.menu:has(.mh--l:hover),.menu:has(.mh--r:hover){grid-template-columns:1fr}
-  .menu .mh figure{width:34%;height:44%;left:33%}.menu .mh .k{font-size:15px}.menu .mh .t{font-size:calc(17*var(--u))}.menu .mh .t.sm{font-size:calc(12*var(--u))}
-  .menu .mh--l .k{top:calc(var(--navh) + calc(2*var(--u)))}.menu .mh--l .t{top:calc(var(--navh) + calc(7*var(--u)))}.menu .mh--l .t.sm{top:calc(var(--navh) + calc(7*var(--u)))}
-  .menu .mh--r .k{bottom:calc(22*var(--u));top:auto}.menu .mh--r .t{bottom:calc(3*var(--u))}.menu .mh--r .k.sm{bottom:auto}.menu .mh--r .t.sm{bottom:calc(3*var(--u))}
-  .menu .mh--l figure{bottom:0;left:auto;right:6%}.menu .mh--r figure{top:0;bottom:auto;left:auto;right:6%}
-  .menu .mlinks{display:none}
+  .menu{grid-template-columns:1fr}.menu figure{display:none}
   .stage{position:absolute;top:0;bottom:0;left:var(--o);right:var(--o)}
 .hero{padding-bottom:calc(12*var(--u))}
   .hero .lead{margin:0 calc(4*var(--u));width:auto;font-size:22px}
@@ -356,19 +335,13 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">MENU</button>
 </header>
 <div class="menu" id="menu" aria-hidden="true">
-  <!-- Pagina AZIENDE: a sinistra «Inizia un progetto» (apre il pannello contatti), a destra la pagina creator.
-       Sulla pagina CREATOR si invertono: a sinistra «Hai una attività» → /, a destra «Entra nel club» (pannello). -->
-  <a class="mh mh--l" href="#ctas" data-open-panel>
-    <span class="k">Hai una attività?</span><span class="t sm">Inizia un<br>progetto</span>
-    <figure><img src="img/sv-b.jpg" alt=""></figure>
-  </a>
-  <a class="mh mh--r" href="#ctas" data-open-panel data-creator id="menuCreator">
-    <span class="k">Sei un</span><span class="t">Creator</span>
-    <figure><img src="img/sv-a.jpg" alt=""></figure>
-  </a>
-  <nav class="mlinks" aria-label="Sezioni della pagina">
-    <a href="#soluzione">Perché noi</a><a href="#servizi">Servizi</a><a href="#rete">La rete</a>
+  <!-- Voci in base al target. Pagina AZIENDE: «Inizia un progetto» (pannello contatti) + «Sei un creator» (pagina creator).
+       Pagina CREATOR: «Hai una attività» (→ home) + «Entra nel club» (pannello creator). -->
+  <nav aria-label="Menu principale">
+    <a href="#ctas" data-open-panel>Inizia un progetto</a>
+    <a href="#ctas" data-open-panel data-creator>Sei un creator</a>
   </nav>
+  <figure><img src="img/menu.jpg" alt=""></figure>
 </div>
 
 <main id="top">
@@ -611,10 +584,10 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
     const menu = $('#menu'), menuBtn = $('#menuBtn');
   const toggleMenu = open => { menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); menuBtn.textContent = open ? 'CHIUDI' : 'MENU';
-    if (G && !reduce) { gsap.to(menu, {clipPath: open ? 'inset(0 0 0% 0)' : 'inset(0 0 100% 0)', duration: .9, ease: 'power4.inOut'}); if (open) gsap.from('.menu .mh .k, .menu .mh .t', {yPercent: 100, opacity: 0, duration: 1, stagger: .05, ease: 'expo.out', delay: .3}); }
+    if (G && !reduce) { gsap.to(menu, {clipPath: open ? 'inset(0 0 0% 0)' : 'inset(0 0 100% 0)', duration: .9, ease: 'power4.inOut'}); if (open) gsap.from('.menu nav a', {yPercent: 100, opacity: 0, duration: 1, stagger: .05, ease: 'expo.out', delay: .3}); }
     else menu.style.clipPath = open ? 'none' : 'inset(0 0 100% 0)'; };
   menuBtn.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
-  $$('.menu a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
+  $$('.menu nav a').forEach(a => a.addEventListener('click', () => toggleMenu(false)));
   const panel = $('#panel');
   const openPanel = creator => { $('#panelLab').textContent = creator ? 'Per i creator' : 'Contatti';
     $('#panelTitle').textContent = creator ? 'Racconta il posto in cui vivi.' : 'Parliamo del tuo progetto.';
