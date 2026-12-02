@@ -120,7 +120,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .srv{position:relative;z-index:2;background:var(--prugna);color:var(--crema);height:108.6vw}
 .srv h2{position:absolute;left:0;right:0;top:11.04vw;text-align:center;font-family:var(--display);font-weight:400;font-size:7.64vw;line-height:.81;letter-spacing:-.02em}
 .srv h2 .n{color:var(--arancio);display:inline-block;position:relative;isolation:isolate}
-.srv h2 .n i{position:absolute;left:0;top:0;color:var(--lilla);font-style:normal;z-index:-1}
 .srv .im{position:absolute;overflow:hidden}
 .srv .im img{will-change:transform;height:112%;margin-top:-6%}
 .srv .card{position:absolute;display:flex;flex-direction:column;align-items:flex-start;width:25.3vw}
@@ -151,19 +150,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .fg.on .fl path:last-child{fill:var(--prugna)}
 .mhint{position:absolute;left:0;bottom:-3vw;color:rgba(255,241,224,.6);transition:opacity .4s}
 .mhint.off{opacity:0}
-.rpop{position:absolute;left:0;top:0;z-index:5;width:clamp(210px,15.4vw,280px);transform:translate(-50%,-100%);visibility:hidden;pointer-events:none}
+.rpop{position:absolute;left:0;top:0;z-index:5;width:max(190px,14.4vw);transform:translate(-50%,-100%);visibility:hidden;pointer-events:none}
 .rpop.below{transform:translate(-50%,0)}
-.rpop__in{position:relative;display:block;background:var(--crema);color:var(--prugna);padding:.95vw 1vw 1vw;opacity:0;font-size:clamp(13px,1vw,15px)}
-.rpop__in::after{content:"";position:absolute;left:calc(50% + var(--px,0px));width:.9vw;height:.9vw;min-width:10px;min-height:10px;background:var(--crema);top:100%;transform:translate(-50%,-50%) rotate(45deg)}
-.rpop.below .rpop__in::after{top:0}
-.rpop__top{display:flex;align-items:center;gap:.8vw}
+.rpop__in{position:relative;display:block;background:var(--lilla);color:var(--prugna);padding:max(9px,.76vw);opacity:0}
+.rpop__top{display:flex;align-items:center;gap:max(8px,.5vw)}
 .rpop__av{display:flex}
-.rpop__av img{width:max(32px,2.7vw);height:max(32px,2.7vw);border-radius:50%;border:2px solid var(--crema);margin-left:max(-12px,-.8vw);object-fit:cover}
+.rpop__av img{width:max(22px,1.46vw);height:max(22px,1.46vw);border-radius:50%;margin-left:max(-6px,-.4vw);object-fit:cover}
 .rpop__av img:first-child{margin-left:0}
-.rpop__n{font-family:var(--display);font-size:max(26px,2.6vw);line-height:.85;letter-spacing:-.01em;color:var(--arancio);font-weight:400;text-transform:none}
-.rpop__club{margin-top:.8vw;font-size:max(20px,1.8vw);line-height:1;letter-spacing:-.04em;font-weight:700}
-.rpop__nums{margin-top:.5vw;display:flex;gap:.4em;color:rgba(34,2,39,.65)}
-.rpop__nums b{font-weight:700;color:var(--prugna)}
+.rpop__n{font-size:max(11px,.69vw);line-height:1.1;font-weight:400}
+.rpop__club{display:block;margin-top:max(6px,.5vw);font-family:var(--display);font-weight:400;font-size:max(30px,3.25vw);line-height:.8;white-space:nowrap}
+.rpop__club span{display:block}
 .rete .mapin > img{object-fit:contain}
 .faq{position:absolute;left:1.34vw;top:74.8vw;width:96.1vw;display:grid;grid-template-columns:47.52vw 1fr}
 .faq h2{font-size:3.06vw;width:25.3vw}
@@ -380,7 +376,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 </section>
 
 <section class="srv" id="servizi" data-bg="prugna" aria-label="Servizi">
-  <h2 aria-label="3 servizi. 0 stress"><span class="ln"><span><span class="n"><i aria-hidden="true">3</i>3</span> servizi. <span class="n"><i aria-hidden="true">0</i>0</span> Stress</span></span></h2>
+  <h2 aria-label="3 servizi. 0 stress"><span class="ln"><span><span class="n">3</span> servizi. <span class="n">0</span> Stress</span></span></h2>
   <p class="sub">Tre modi diversi per promuovere la tua attività sui social. Scegli quello più adatto alle tue esigenze, alla realizzazione dei video pensiamo noi.</p>
   <figure class="im" style="left:1.8vw;top:32vw;width:33.2vw;height:36.25vw"><img src="img/sv-a.jpg" alt="Un creator al ristorante con il telefono"></figure>
   <article class="card" style="left:1.8vw;top:70.2vw"><span class="no">1</span><h3 class="st">Un creator direttamente nella tua attività</h3><p class="tx">Troviamo un creator della tua zona che viene da te, conosce la tua attività e gira i video sul posto. Ti consegniamo i contenuti montati e pronti da pubblicare sui social, senza interrompere il tuo lavoro.</p><button class="mono more" data-sv="0" data-echo="#A981F2,#FFF1E0,#220227">scopri di più</button></article>
@@ -480,7 +476,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 	/>
 </g></svg>
 
-      <div class="rpop" id="rpop" aria-live="polite"><span class="rpop__in"><span class="rpop__top"><span class="rpop__av"></span><b class="rpop__n">+<span data-rp="n">0</span></b></span><span class="rpop__club" data-rp="club"></span><span class="rpop__nums mono"><b data-rp="c">0</b> creator · <b data-rp="m">0</b> comuni</span></span></div>
+      <div class="rpop" id="rpop" aria-live="polite"><span class="rpop__in"><span class="rpop__top"><span class="rpop__av"></span><span class="rpop__n">+<span data-rp="n">0</span> Creator</span></span><span class="rpop__club"><span>Club</span><span data-rp="club"></span></span></span></div>
   </div><span class="mono mhint" id="mHint">Clicca una regione</span></div>
     <div class="faq">
     <h2 class="st">Domande ricevute spesso.</h2>
@@ -859,20 +855,23 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     avBox.innerHTML = [0, 1, 2].map(() => '<img alt="" loading="lazy">').join('');
     const avs = $$('img', avBox), q = k => $(`[data-rp="${k}"]`, pop);
     let cur = null, shown = false; const cnt = {n: 0, c: 0, m: 0};
+    const clubEl = $('.rpop__club', pop), clubName = q('club');
+    const fitClub = () => { clubEl.style.fontSize = ''; const avail = pop.clientWidth - 2 * parseFloat(getComputedStyle(inner).paddingLeft), w = clubName.scrollWidth, base = parseFloat(getComputedStyle(clubEl).fontSize);
+      if (w > avail) clubEl.style.fontSize = Math.max(18, base * avail / w) + 'px'; };
     const place = (id, instant) => { const d = D[id], sc = mapin.clientWidth / 610, bb = d.bb;
       const cx = (bb.x + bb.width / 2) * sc, top = bb.y * sc, bot = (bb.y + bb.height) * sc;
       const ph = pop.offsetHeight, pw = pop.offsetWidth, gp = Math.max(10, innerWidth * .01);
-      const mr = mapin.getBoundingClientRect(), rr = $('#rete').getBoundingClientRect(); const below = mr.top - rr.top + top - ph - gp < -45;
+      const mr = mapin.getBoundingClientRect(), rr = $('#rete').getBoundingClientRect(); const below = mr.top - rr.top + top - ph - gp < -45 || mr.top + top - ph - gp < 90;
       pop.classList.toggle('below', below);
       let x = cx; const left = mr.left + cx - pw / 2, m = 10, dx = left < m ? m - left : (left + pw > innerWidth - m ? innerWidth - m - left - pw : 0);
       x += dx; inner.style.setProperty('--px', -dx + 'px');
       const y = below ? bot + gp : top - gp;
       if (instant || !G || reduce) { pop.style.left = x + 'px'; pop.style.top = y + 'px'; } else gsap.to(pop, {left: x, top: y, duration: .7, ease: 'expo.out', overwrite: 'auto'}); };
     const fill = id => { const d = D[id];
-      q('club').textContent = 'Club ' + d.name;
+      q('club').textContent = d.name; fitClub();
       avs.forEach((im, k) => im.src = AV[(d.i * 2 + k * 3) % AV.length]);
-      if (!G || reduce) { q('n').textContent = d.c; q('c').textContent = d.c; q('m').textContent = d.m; return; }
-      gsap.to(cnt, {n: d.c, c: d.c, m: d.m, duration: .9, ease: 'expo.out', overwrite: true, onUpdate: () => { q('n').textContent = Math.round(cnt.n); q('c').textContent = Math.round(cnt.c); q('m').textContent = Math.round(cnt.m); }}); };
+      if (!G || reduce) { q('n').textContent = d.c; return; }
+      gsap.to(cnt, {n: d.c, duration: .9, ease: 'expo.out', overwrite: true, onUpdate: () => { q('n').textContent = Math.round(cnt.n); }}); };
     const mark = id => { regs.forEach(r => { const on = r.id === id; r.classList.toggle('sel', on); r.setAttribute('aria-pressed', on); });
       $$('.fg', svg).forEach(g => g.classList.toggle('on', g.dataset.reg === id)); };
     const open = id => { const first = !shown; cur = id; shown = true; mark(id); fill(id); place(id, first);
@@ -960,7 +959,6 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   const rise = (el, trig, extra = {}) => gsap.fromTo(el, {yPercent: 110}, {yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .08, ...extra, scrollTrigger: {trigger: trig, start: 'top 75%'}});
   rise('.ag h2 .ln > span', '.ag h2');
   rise('.srv h2 .ln > span', '.srv h2');
-  gsap.fromTo('.srv h2 .n i', {x: 0, y: 0}, {x: () => -vw(.35), y: () => -vw(.25), duration: 1, ease: 'expo.out', delay: .5, scrollTrigger: {trigger: '.srv h2', start: 'top 75%'}});
   gsap.from('#agRow figure', {yPercent: 25, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .08, scrollTrigger: {trigger: '#agRow', start: 'top 85%'}});
   $$('.ag .tx2, .srv .sub, .srv .card, .faq').forEach(el => gsap.from(el, {y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: el, start: 'top 85%'}}));
 
