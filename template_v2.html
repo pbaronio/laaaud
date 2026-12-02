@@ -17,7 +17,7 @@
   --text:"ABC Areal","Helvetica Neue",Arial,sans-serif;
   --inter:"Inter",Arial,sans-serif;
   --mono:var(--text);
-  --m:clamp(16px,calc(1.4*var(--u)),24px);--u:min(1vw,18px);--o:max(0px,calc((100vw - 1800px) / 2));
+  --m:clamp(16px,calc(1.4*var(--u)),24px);--u:min(1vw,16.8px);--o:max(0px,calc((100vw - 1680px) / 2));
   --navh:max(40px,calc(7.3*var(--u)));
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -485,7 +485,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   const G = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
   if (G) { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ignoreMobileResize: true}); }
   const isM = () => innerWidth < 861;
-  const ox = () => Math.max(0, (innerWidth - 1800) / 2), vw = v => Math.min(innerWidth, 1800) * v / 100;
+  const ox = () => Math.max(0, (innerWidth - 1680) / 2), vw = v => Math.min(innerWidth, 1680) * v / 100;
 
     function initLoader() {
     const root = $('[data-ld]');
