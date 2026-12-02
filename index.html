@@ -209,7 +209,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ctas a{position:relative;display:flex;align-items:center;justify-content:space-between;height:15.97vw;padding:0 2.4vw 0 1.6vw;color:var(--prugna)}
 .ctas a:nth-child(1){background:var(--arancio)}
 .ctas a:nth-child(2){background:var(--lilla)}
-.ctas a:not(.eb-on):hover{background:var(--prugna);color:var(--crema)}
+.ctas a{transition:background .5s cubic-bezier(.23,1,.32,1),color .5s}
+.ctas a:hover{background:var(--prugna);color:var(--crema)}
 .ctas a .t{font-family:var(--display);font-weight:400;font-size:9.3vw;line-height:.86;letter-spacing:-.03em;padding-bottom:.5vw;white-space:nowrap}
 .ctas a:nth-child(1) .t{margin-left:.9vw}
 .cube{position:relative;flex:none;width:8.72vw;height:8.72vw;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.625,.05,0,1);perspective:600px}
@@ -489,8 +490,8 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 </section>
 
 <section class="ctas" id="ctas">
-  <a href="#ctas" data-open-panel data-echo="#A981F2,#FFF1E0,#220227"><span class="t">parliamo del tuo progetto</span><span class="cube" aria-hidden="true"><b>→</b><b>→</b></span></a>
-  <a href="#ctas" data-open-panel data-creator data-echo="#FF5A29,#FFF1E0,#220227"><span class="t">diventa creator</span><span class="cube" aria-hidden="true"><b>→</b><b>→</b></span></a>
+  <a href="#ctas" data-open-panel><span class="t">parliamo del tuo progetto</span><span class="cube" aria-hidden="true"><b>→</b><b>→</b></span></a>
+  <a href="#ctas" data-open-panel data-creator><span class="t">diventa creator</span><span class="cube" aria-hidden="true"><b>→</b><b>→</b></span></a>
 </section>
 
 </main>
