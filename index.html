@@ -94,12 +94,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ugc__h{display:block;background:var(--prugna);color:var(--lilla);font-size:2.4em;line-height:1.1;font-weight:500;letter-spacing:-.02em;padding:.18em .26em .22em;transform:translateZ(34px)}
 .ugc__t{display:block;margin-top:.8em;padding:0 .2em;transform:translateZ(18px)}
 .citta .world{position:absolute;inset:0;z-index:2}
-.blk{position:absolute;left:0;top:0;display:grid;place-items:center;padding:0 .68em;height:clamp(40px,6.39vw,98px);font-family:var(--display);font-size:clamp(26px,4.52vw,70px);line-height:.9;letter-spacing:-.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;will-change:transform;visibility:hidden}
+.blk{position:absolute;left:0;top:0;display:grid;place-items:center;padding:0 .8em;height:clamp(36px,5vw,76px);font-family:var(--display);font-size:clamp(23px,3.6vw,55px);line-height:.9;letter-spacing:-.03em;white-space:nowrap;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;will-change:transform;visibility:hidden}
 .blk:active{cursor:grabbing}
 .blk.p{background:var(--prugna);color:var(--crema)}
 .blk.l{background:var(--lilla);color:var(--prugna)}
 .blk.a{background:var(--arancio);color:var(--prugna)}
-.blk.tz{padding:0 .9em}
+.blk.tz{padding:0 1.1em}
 .citta .hint{position:absolute;right:var(--m);bottom:var(--m);z-index:4;pointer-events:none}
 .citta.static .world{display:flex;flex-wrap:wrap;align-content:flex-end;gap:8px;padding:var(--m)}
 .citta.static .blk{position:relative;visibility:visible}
@@ -631,11 +631,11 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     gsap.set(big, {left: g.lx, top: g.ly, width: g.lw, height: g.lh}); hin.style.paddingTop = g.pad + 'px'; hero.style.top = Math.min(0, innerHeight - hero.offsetHeight) + 'px';
   };
 
-    const CITIES = ['BRescia', 'Cremona', 'Verona', 'Milano', 'Bari', 'Palermo', 'Napoli', 'Torino', 'Lecce', 'Bologna', 'Roma', 'Firenze', 'Genova', 'Trento', 'Udine', 'Rimini', 'Matera', 'Pescara', 'Perugia', 'Cagliari', 'Trieste', 'Siena', 'Bergamo', 'Padova', 'Lignano Sabbiadoro', 'San Benedetto'];
+    const CITIES = ['BRescia', 'Milano', 'Bari', 'Palermo', 'Lignano Sabbiadoro', 'San Benedetto', 'Napoli', 'Civitanova', 'Torino', 'Lecce', 'Bologna', 'San Cesareo', 'Cagliari', 'Verona', 'Firenze', 'Trento', 'Genova', 'Roma', 'Matera', 'Rimini', 'Bergamo', 'Pescara', 'Siena', 'Udine', 'Perugia', 'Trieste'];
   function initCities() {
     const sec = $('#citta'), world = $('#world');
     const M = typeof Matter !== 'undefined' ? Matter : null;
-    const make = () => { world.innerHTML = ''; const n = isM() ? 14 : 24;
+    const make = () => { world.innerHTML = ''; const n = isM() ? 11 : 20;
       return CITIES.slice(0, n).map((c, i) => { const el = document.createElement('div'); const tz = i % 3 === 1;
         el.setAttribute('data-grow', ''); el.className = 'blk ' + ['p', 'l', 'p', 'a', 'l'][i % 5] + (tz ? ' tz' : ''); el.textContent = c; world.appendChild(el); return {el, tz}; }); };
     if (!M || reduce || !G) { sec.classList.add('static'); make().forEach(b => { if (b.tz) b.el.style.clipPath = 'polygon(12% 0,88% 0,100% 100%,0 100%)'; }); return; }
