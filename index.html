@@ -321,6 +321,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   .cards-tornado{position:relative;top:auto;height:125vw;margin:0 calc(-1 * var(--m));width:auto}.ag{height:auto}
 }
 @media (min-width:861px){.srv{--u:calc(min(1vw,16.8px)*.8)}.srv .stage{left:calc(var(--o) + 12.5*var(--u));right:calc(var(--o) + 12.5*var(--u))}}
+.srv .im{will-change:transform;outline:1px solid transparent}
 </style>
 </head>
 <body>
@@ -1067,7 +1068,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     let lw = innerWidth; addEventListener('resize', () => { if (shown && Math.abs(innerWidth - lw) > 0) { lw = innerWidth; place(cur, true); } });
   }
-  initEcho(); initUgc(); initMap(); if (G) init3DCardsTornado();
+  initEcho(); initUgc(); initMap(); $$('.srv .im').forEach(f => tilt3d(f, f, {x: 6, y: 5, p: 1200})); if (G) init3DCardsTornado();
   if (G && typeof ScrambleTextPlugin !== 'undefined') { gsap.registerPlugin(ScrambleTextPlugin); initTip(); }
   if (G && matchMedia('(hover: hover)').matches) initDot();
   if (!G) { place(); initCities(); return; }
