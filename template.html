@@ -1004,7 +1004,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
   const mm = gsap.matchMedia();
   mm.add({d: '(min-width: 861px)', m: '(max-width: 860px)'}, ctx => { const D = ctx.conditions.d;
-        const ht = gsap.timeline({scrollTrigger: {trigger: hero, start: 'top top', end: () => '+=' + innerHeight * .75, scrub: .8, invalidateOnRefresh: true}});
+        const ht = gsap.timeline({scrollTrigger: {trigger: hero, start: 'top top', end: () => '+=' + (D ? innerHeight * .75 : Math.max(120, g.pad - (g.nav.y + g.nav.w / LR) - 10)), scrub: D ? .8 : .2, invalidateOnRefresh: true}});
     ht.fromTo(big, {x: 0, y: 0, scale: 1, rotation: 0}, {x: () => g.nav.x - g.lx, y: () => g.nav.y - g.ly, scale: () => g.nav.w / g.lw, rotation: .7, ease: 'power2.out', duration: 1}, 0)
       .set(badge, {autoAlpha: 0, scale: 1}, 0)
       .set(badge, {autoAlpha: 1}, 1)
