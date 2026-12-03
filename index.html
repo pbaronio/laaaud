@@ -310,6 +310,16 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .mc,.rpop__in{will-change:transform;outline:1px solid transparent}
 .rpop__in::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.38),rgba(255,255,255,0) 55%);opacity:var(--so,0);transition:opacity .4s;mix-blend-mode:soft-light}
+.cards-tornado{cursor:grab;touch-action:pan-y;width:100%;position:absolute;left:0;right:0;top:calc(29*var(--u));height:calc(68*var(--u));overflow:clip;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%)}
+.cards-tornado__collection{width:100%;height:100%;position:relative}
+.cards-tornado__list{font-size:max(8px,calc(.95*var(--u)));width:100%;height:100%;perspective:75em;transform-style:preserve-3d;position:relative}
+.cards-tornado__item{transform-style:preserve-3d;backface-visibility:visible;will-change:transform,filter;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.demo-card{aspect-ratio:4/5;pointer-events:none;-webkit-user-select:none;user-select:none;background-color:var(--prugna);width:18em;position:relative}
+.cover-image{object-fit:cover;border-radius:inherit;width:100%;height:100%;position:absolute;top:0;left:0}
+.ag{height:calc(100*var(--u))}
+@media (max-width:860px){
+  .cards-tornado{position:relative;top:auto;height:125vw;margin:0 calc(-1 * var(--m));width:auto}.ag{height:auto}
+}
 </style>
 </head>
 <body>
@@ -375,11 +385,19 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 <div class="stage">
   <h2 aria-label="La tua attività, raccontata da persone vere."><span class="ln"><span>La tua attivit<span class="ac">a<svg viewBox="0 0 21 12" aria-hidden="true"><path d="M20.8512 7.15L20.3904 11.88L0 4.73L0.460801 0L20.8512 7.15Z"/></svg></span>, raccontata</span></span><span class="ln"><span>da persone vere.</span></span></h2>
   <p class="tx2">Troviamo i creator UGC più adatti alla tua attività e realizziamo contenuti video per promuoverti sui social. E se preferisci essere tu a raccontare il tuo business, ti aiutiamo a farlo.</p>
-  <div class="row" id="agRow">
-    <figure><img src="img/sol.jpg" alt="Una creator del posto"></figure>
-    <figure><img src="img/ag2.jpg" alt="Una creator in strada"></figure>
-    <figure><img src="img/ag3.jpg" alt="Un creator al computer"></figure>
-    <figure><img src="img/hero.jpg" alt="Un creator al ristorante"></figure>
+  <div data-3d-tornado-init="" class="cards-tornado" id="agTornado">
+    <div class="cards-tornado__collection">
+      <div data-3d-tornado-list="" class="cards-tornado__list">
+      <div data-3d-tornado-item="" class="cards-tornado__item"><div draggable="false" class="demo-card"><img src="img/sol.jpg" loading="lazy" alt="Una creator del posto" class="cover-image"></div></div>
+      <div data-3d-tornado-item="" class="cards-tornado__item"><div draggable="false" class="demo-card"><img src="img/ag2.jpg" loading="lazy" alt="Una creator in strada" class="cover-image"></div></div>
+      <div data-3d-tornado-item="" class="cards-tornado__item"><div draggable="false" class="demo-card"><img src="img/ag3.jpg" loading="lazy" alt="Un creator al computer" class="cover-image"></div></div>
+      <div data-3d-tornado-item="" class="cards-tornado__item"><div draggable="false" class="demo-card"><img src="img/hero.jpg" loading="lazy" alt="Un creator al ristorante" class="cover-image"></div></div>
+      <div data-3d-tornado-item="" class="cards-tornado__item"><div draggable="false" class="demo-card"><img src="img/ro1.jpg" loading="lazy" alt="Una creator in negozio" class="cover-image"></div></div>
+      <div data-3d-tornado-item="" class="cards-tornado__item"><div draggable="false" class="demo-card"><img src="img/sv-a.jpg" loading="lazy" alt="Un creator al ristorante" class="cover-image"></div></div>
+      <div data-3d-tornado-item="" class="cards-tornado__item"><div draggable="false" class="demo-card"><img src="img/p4.jpg" loading="lazy" alt="Una creator a casa" class="cover-image"></div></div>
+      <div data-3d-tornado-item="" class="cards-tornado__item"><div draggable="false" class="demo-card"><img src="img/ro3.jpg" loading="lazy" alt="Un giovane creator" class="cover-image"></div></div>
+      </div>
+    </div>
   </div>
 </div>
 </section>
@@ -553,6 +571,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Observer.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrambleTextPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
@@ -827,6 +846,115 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     return reset;
   }
 
+  function init3DCardsTornado() {
+    if (typeof Observer === 'undefined') return;
+    gsap.registerPlugin(Observer, ScrollTrigger);
+    const containers = gsap.utils.toArray('[data-3d-tornado-init]');
+    const rotationAngle = 30;
+    const cardYSpacing = 0.3;
+    const edgeOffset = 2;
+    const orbitDepth = 35;
+    const autoSpeed = 0.00325;
+    const scrollSpeed = 0.015;
+    const dragMultiplier = 5;
+    const scrollEase = 0.1;
+    const maxSpeed = 0.2;
+    const edgeScale = 0.5;
+    const edgeEase = gsap.parseEase("power2.inOut");
+    const minScale = 1;
+    const backDarkness = 0.75;
+    const backBlur = 0.5;
+    containers.forEach((container) => {
+      const list = container.querySelector('[data-3d-tornado-list]');
+      const originalCards = gsap.utils.toArray('[data-3d-tornado-item]', list).map((card) => card.cloneNode(true));
+      if (!list || !originalCards.length) return;
+      let inputObserver;
+      let resizeTimer;
+      const state = {amount: 0, progress: 0, velocity: autoSpeed, direction: 1, cardHeight: 0, cardGap: 0, em: 16, isActive: false, cards: []};
+      function getCardAmount() {
+        const containerHalfHeight = container.offsetHeight * 0.5;
+        const edgeOffsetDistance = state.cardHeight * edgeOffset;
+        const fadeDistance = state.cardHeight * edgeScale;
+        const neededDistance = containerHalfHeight + edgeOffsetDistance + fadeDistance;
+        const cardsPerSide = Math.ceil(neededDistance / state.cardGap) + 1;
+        const neededAmount = cardsPerSide * 2 + 1;
+        const batchCount = Math.ceil(neededAmount / originalCards.length);
+        return originalCards.length * batchCount;
+      }
+      function buildCards() {
+        list.innerHTML = "";
+        const measureCard = originalCards[0].cloneNode(true);
+        list.appendChild(measureCard);
+        state.cardHeight = measureCard.offsetHeight;
+        state.cardGap = state.cardHeight * cardYSpacing;
+        state.em = parseFloat(getComputedStyle(measureCard).fontSize);
+        state.amount = getCardAmount();
+        list.innerHTML = "";
+        for (let i = 0; i < state.amount; i++) {
+          const card = originalCards[i % originalCards.length].cloneNode(true);
+          card.dataset.index = i;
+          list.appendChild(card);
+        }
+        state.cards = gsap.utils.toArray('[data-3d-tornado-item]', list);
+      }
+      function getEdgeScale(y) {
+        const containerHalfHeight = container.offsetHeight * 0.5;
+        const edgeOffsetDistance = state.cardHeight * edgeOffset;
+        const fadeDistance = state.cardHeight * edgeScale;
+        const distanceFromCenter = Math.abs(y);
+        const fadeStart = containerHalfHeight + edgeOffsetDistance;
+        const progress = gsap.utils.clamp(0, 1, (fadeStart - distanceFromCenter) / fadeDistance);
+        return edgeEase(progress);
+      }
+      function render() {
+        const radius = orbitDepth * state.em;
+        state.cards.forEach((card) => {
+          const startIndex = parseFloat(card.dataset.index);
+          const loopIndex = ((startIndex + state.progress) % state.amount + state.amount) % state.amount;
+          const index = loopIndex > state.amount * 0.5 ? loopIndex - state.amount : loopIndex;
+          const angleDeg = index * rotationAngle;
+          const angleRad = angleDeg * Math.PI / 180;
+          const center = 1 - Math.min(Math.abs(index) / (state.amount * 0.5), 1);
+          const y = index * state.cardGap;
+          const baseScale = minScale + center * (1 - minScale);
+          const scale = baseScale * getEdgeScale(y);
+          const backAmount = gsap.utils.clamp(0, 1, (1 - Math.cos(angleRad)) * 0.5);
+          const brightness = 1 - backAmount * backDarkness;
+          const blur = backAmount * backBlur;
+          gsap.set(card, {xPercent: -50, yPercent: -50, x: Math.sin(angleRad) * radius, y, z: (Math.cos(angleRad) - 1) * radius, rotateY: angleDeg, scale, filter: `brightness(${brightness}) blur(${blur}em)`, autoAlpha: 1, zIndex: Math.round(center * 1000)});
+        });
+      }
+      function tick() {
+        if (!state.isActive) return;
+        const targetVelocity = autoSpeed * state.direction;
+        state.velocity = gsap.utils.interpolate(state.velocity, targetVelocity, scrollEase);
+        state.progress += state.velocity;
+        render();
+      }
+      function handleInput(self) {
+        if (!state.isActive) return;
+        const delta = self.event.type === 'wheel' ? self.deltaY : Math.abs(self.deltaX) > Math.abs(self.deltaY) ? self.deltaX * dragMultiplier : self.deltaY * dragMultiplier;
+        if (!delta) return;
+        state.direction = delta > 0 ? 1 : -1;
+        state.velocity += delta * scrollSpeed / 100;
+        state.velocity = gsap.utils.clamp(-maxSpeed, maxSpeed, state.velocity);
+      }
+      function setActive(isActive) {
+        state.isActive = isActive;
+        if (!inputObserver) return;
+        if (isActive) inputObserver.enable(); else inputObserver.disable();
+      }
+      function rebuild() { buildCards(); render(); }
+      rebuild();
+      inputObserver = Observer.create({target: window, type: 'wheel,touch,pointer', preventDefault: false, lockAxis: true, onChange: handleInput,
+        onPress: () => { container.style.cursor = 'grabbing'; }, onRelease: () => { container.style.cursor = 'grab'; }});
+      ScrollTrigger.create({trigger: container, start: "top bottom", end: "bottom top", onEnter: () => setActive(true), onEnterBack: () => setActive(true), onLeave: () => setActive(false), onLeaveBack: () => setActive(false)});
+      setActive(ScrollTrigger.isInViewport(container));
+      gsap.ticker.add(tick);
+      window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { rebuild(); ScrollTrigger.refresh(); }, 150); });
+    });
+  }
+
   function initUgc() {
     const root = $('[data-ugc]'); if (!root) return;
     const mark = $('mark', root), tip = $('.ugc__tip', root), shake = $('.ugc__shake', root), tilt = $('.ugc__tilt', root), card = $('.ugc__card', root);
@@ -937,7 +1065,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     let lw = innerWidth; addEventListener('resize', () => { if (shown && Math.abs(innerWidth - lw) > 0) { lw = innerWidth; place(cur, true); } });
   }
-  initEcho(); initUgc(); initMap();
+  initEcho(); initUgc(); initMap(); if (G) init3DCardsTornado();
   if (G && typeof ScrambleTextPlugin !== 'undefined') { gsap.registerPlugin(ScrambleTextPlugin); initTip(); }
   if (G && matchMedia('(hover: hover)').matches) initDot();
   if (!G) { place(); initCities(); return; }
@@ -980,9 +1108,6 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     $$('.rete .nums b').forEach((b, k) => { const o = {v: 0}; b.textContent = '0'; r.to(o, {v: +b.dataset.to, duration: .9, ease: 'none', onUpdate: () => b.textContent = Math.round(o.v)}, k * .12); });
     if (D) {
       $$('.srv .im img').forEach((im, k) => gsap.fromTo(im, {yPercent: -5}, {yPercent: 5, ease: 'none', scrollTrigger: {trigger: im.parentElement, start: 'top bottom', end: 'bottom top', scrub: true}}));
-      const agRow = $('#agRow');
-      gsap.fromTo(agRow, {x: 0}, {x: () => -Math.max(0, agRow.scrollWidth - innerWidth + ox() + vw(3.12)), ease: 'none', scrollTrigger: {trigger: '#soluzione', start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true}});
-      $$('#agRow img').forEach(im => gsap.fromTo(im, {scale: 1.12}, {scale: 1, ease: 'none', scrollTrigger: {trigger: '#soluzione', start: 'top bottom', end: 'bottom top', scrub: true}}));
     }
   });
 
@@ -1005,7 +1130,6 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   const rise = (el, trig, extra = {}) => gsap.fromTo(el, {yPercent: 110}, {yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .08, ...extra, scrollTrigger: {trigger: trig, start: 'top 75%'}});
   rise('.ag h2 .ln > span', '.ag h2');
   rise('.srv h2 .ln > span', '.srv h2');
-  gsap.from('#agRow figure', {yPercent: 25, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .08, scrollTrigger: {trigger: '#agRow', start: 'top 85%'}});
   $$('.ag .tx2, .srv .sub, .srv .card, .faq').forEach(el => gsap.from(el, {y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: el, start: 'top 85%'}}));
 
     gsap.from('.ctas a', {y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: {trigger: '.ctas', start: 'top 85%'}});

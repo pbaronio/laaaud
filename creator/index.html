@@ -219,6 +219,12 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .mc,.rpop__in{will-change:transform;outline:1px solid transparent}
 .rpop__in::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.38),rgba(255,255,255,0) 55%);opacity:var(--so,0);transition:opacity .4s;mix-blend-mode:soft-light}
+.cards-tornado{cursor:grab;touch-action:pan-y;width:100%;position:absolute;left:0;right:0;top:calc(29*var(--u));height:calc(68*var(--u));overflow:clip;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 82%,transparent 100%)}
+.cards-tornado__collection{width:100%;height:100%;position:relative}
+.cards-tornado__list{font-size:max(8px,calc(.95*var(--u)));width:100%;height:100%;perspective:75em;transform-style:preserve-3d;position:relative}
+.cards-tornado__item{transform-style:preserve-3d;backface-visibility:visible;will-change:transform,filter;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.demo-card{aspect-ratio:4/5;pointer-events:none;-webkit-user-select:none;user-select:none;background-color:var(--prugna);width:18em;position:relative}
+.cover-image{object-fit:cover;border-radius:inherit;width:100%;height:100%;position:absolute;top:0;left:0}
 
 .hbtn{display:inline-flex;align-items:center;position:relative;overflow:hidden;height:max(44px,calc(3.82*var(--u)));padding:0 max(18px,calc(1.81*var(--u)));background:var(--arancio);color:var(--prugna);font-weight:700}
 .hbtn:not(.eb-on):hover{background:var(--crema)}
@@ -608,6 +614,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/Observer.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrambleTextPlugin.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
@@ -804,6 +811,115 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
       rx(-ny * my); ry(nx * mx); el.style.setProperty('--mx', (nx * 50 + 50) + '%'); el.style.setProperty('--my', (ny * 50 + 50) + '%'); el.style.setProperty('--so', 1); });
     area.addEventListener('mouseleave', reset);
     return reset;
+  }
+
+  function init3DCardsTornado() {
+    if (typeof Observer === 'undefined') return;
+    gsap.registerPlugin(Observer, ScrollTrigger);
+    const containers = gsap.utils.toArray('[data-3d-tornado-init]');
+    const rotationAngle = 30;
+    const cardYSpacing = 0.3;
+    const edgeOffset = 2;
+    const orbitDepth = 35;
+    const autoSpeed = 0.00325;
+    const scrollSpeed = 0.015;
+    const dragMultiplier = 5;
+    const scrollEase = 0.1;
+    const maxSpeed = 0.2;
+    const edgeScale = 0.5;
+    const edgeEase = gsap.parseEase("power2.inOut");
+    const minScale = 1;
+    const backDarkness = 0.75;
+    const backBlur = 0.5;
+    containers.forEach((container) => {
+      const list = container.querySelector('[data-3d-tornado-list]');
+      const originalCards = gsap.utils.toArray('[data-3d-tornado-item]', list).map((card) => card.cloneNode(true));
+      if (!list || !originalCards.length) return;
+      let inputObserver;
+      let resizeTimer;
+      const state = {amount: 0, progress: 0, velocity: autoSpeed, direction: 1, cardHeight: 0, cardGap: 0, em: 16, isActive: false, cards: []};
+      function getCardAmount() {
+        const containerHalfHeight = container.offsetHeight * 0.5;
+        const edgeOffsetDistance = state.cardHeight * edgeOffset;
+        const fadeDistance = state.cardHeight * edgeScale;
+        const neededDistance = containerHalfHeight + edgeOffsetDistance + fadeDistance;
+        const cardsPerSide = Math.ceil(neededDistance / state.cardGap) + 1;
+        const neededAmount = cardsPerSide * 2 + 1;
+        const batchCount = Math.ceil(neededAmount / originalCards.length);
+        return originalCards.length * batchCount;
+      }
+      function buildCards() {
+        list.innerHTML = "";
+        const measureCard = originalCards[0].cloneNode(true);
+        list.appendChild(measureCard);
+        state.cardHeight = measureCard.offsetHeight;
+        state.cardGap = state.cardHeight * cardYSpacing;
+        state.em = parseFloat(getComputedStyle(measureCard).fontSize);
+        state.amount = getCardAmount();
+        list.innerHTML = "";
+        for (let i = 0; i < state.amount; i++) {
+          const card = originalCards[i % originalCards.length].cloneNode(true);
+          card.dataset.index = i;
+          list.appendChild(card);
+        }
+        state.cards = gsap.utils.toArray('[data-3d-tornado-item]', list);
+      }
+      function getEdgeScale(y) {
+        const containerHalfHeight = container.offsetHeight * 0.5;
+        const edgeOffsetDistance = state.cardHeight * edgeOffset;
+        const fadeDistance = state.cardHeight * edgeScale;
+        const distanceFromCenter = Math.abs(y);
+        const fadeStart = containerHalfHeight + edgeOffsetDistance;
+        const progress = gsap.utils.clamp(0, 1, (fadeStart - distanceFromCenter) / fadeDistance);
+        return edgeEase(progress);
+      }
+      function render() {
+        const radius = orbitDepth * state.em;
+        state.cards.forEach((card) => {
+          const startIndex = parseFloat(card.dataset.index);
+          const loopIndex = ((startIndex + state.progress) % state.amount + state.amount) % state.amount;
+          const index = loopIndex > state.amount * 0.5 ? loopIndex - state.amount : loopIndex;
+          const angleDeg = index * rotationAngle;
+          const angleRad = angleDeg * Math.PI / 180;
+          const center = 1 - Math.min(Math.abs(index) / (state.amount * 0.5), 1);
+          const y = index * state.cardGap;
+          const baseScale = minScale + center * (1 - minScale);
+          const scale = baseScale * getEdgeScale(y);
+          const backAmount = gsap.utils.clamp(0, 1, (1 - Math.cos(angleRad)) * 0.5);
+          const brightness = 1 - backAmount * backDarkness;
+          const blur = backAmount * backBlur;
+          gsap.set(card, {xPercent: -50, yPercent: -50, x: Math.sin(angleRad) * radius, y, z: (Math.cos(angleRad) - 1) * radius, rotateY: angleDeg, scale, filter: `brightness(${brightness}) blur(${blur}em)`, autoAlpha: 1, zIndex: Math.round(center * 1000)});
+        });
+      }
+      function tick() {
+        if (!state.isActive) return;
+        const targetVelocity = autoSpeed * state.direction;
+        state.velocity = gsap.utils.interpolate(state.velocity, targetVelocity, scrollEase);
+        state.progress += state.velocity;
+        render();
+      }
+      function handleInput(self) {
+        if (!state.isActive) return;
+        const delta = self.event.type === 'wheel' ? self.deltaY : Math.abs(self.deltaX) > Math.abs(self.deltaY) ? self.deltaX * dragMultiplier : self.deltaY * dragMultiplier;
+        if (!delta) return;
+        state.direction = delta > 0 ? 1 : -1;
+        state.velocity += delta * scrollSpeed / 100;
+        state.velocity = gsap.utils.clamp(-maxSpeed, maxSpeed, state.velocity);
+      }
+      function setActive(isActive) {
+        state.isActive = isActive;
+        if (!inputObserver) return;
+        if (isActive) inputObserver.enable(); else inputObserver.disable();
+      }
+      function rebuild() { buildCards(); render(); }
+      rebuild();
+      inputObserver = Observer.create({target: window, type: 'wheel,touch,pointer', preventDefault: false, lockAxis: true, onChange: handleInput,
+        onPress: () => { container.style.cursor = 'grabbing'; }, onRelease: () => { container.style.cursor = 'grab'; }});
+      ScrollTrigger.create({trigger: container, start: "top bottom", end: "bottom top", onEnter: () => setActive(true), onEnterBack: () => setActive(true), onLeave: () => setActive(false), onLeaveBack: () => setActive(false)});
+      setActive(ScrollTrigger.isInViewport(container));
+      gsap.ticker.add(tick);
+      window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { rebuild(); ScrollTrigger.refresh(); }, 150); });
+    });
   }
 
   function initMap() {
