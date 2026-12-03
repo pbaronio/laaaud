@@ -509,7 +509,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     if (G && !reduce) { if (window.__mTl) window.__mTl.kill(); const tl = window.__mTl = gsap.timeline({onComplete: done});
       tl.to(page, {y: open ? Y : 0, scale: open ? S : 1, duration: 1, ease: EZ}, 0);
       if (open) tl.fromTo('.mc', {yPercent: 110, opacity: 0}, {yPercent: 0, opacity: 1, duration: 1, stagger: .14, ease: EZ}, .3).fromTo('.mc .cube', {scale: .6, opacity: 0}, {scale: 1, opacity: 1, duration: .8, stagger: .14, ease: 'back.out(1.6)'}, .8);
-      else tl.to('.mc', {opacity: 0, duration: .3, ease: 'power2.in'}, 0); }
+      else tl.to('.mc', {yPercent: 110, duration: 1, stagger: {each: .14, from: 'end'}, ease: EZ}, 0); }
     else { gsap.set(page, {y: open ? Y : 0, scale: open ? S : 1}); done(); } };
   document.addEventListener('click', e => { if (menu.classList.contains('open') && !e.target.closest('.menu, .nav, .panel')) { e.preventDefault(); e.stopPropagation(); toggleMenu(false); } }, true);
   menuBtn.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
