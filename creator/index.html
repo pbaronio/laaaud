@@ -235,7 +235,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 .orbit__list{--total:12;--radius:47em;--duration:90s;display:grid;transform-origin:50% var(--radius);animation:orbit-spin var(--duration) linear infinite}
 .orbit__list > *{grid-area:1/1;transform-origin:50% var(--radius);transform:rotate(calc(360deg / var(--total) * (var(--card) - 1)))}
 @keyframes orbit-spin{to{transform:rotate(-360deg)}}
-.orbit-card{width:18.125em;padding:.3em;background:var(--crema)}
+.orbit-card{width:18.125em}
 .orbit-card__media{position:relative;width:100%;overflow:hidden}
 .orbit-card__media::before{content:"";display:block;padding-top:62.5%}
 .orbit-card__media img{position:absolute;inset:0}
@@ -387,7 +387,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 </header>
 <div class="menu" id="menu" aria-hidden="true">
   <a class="mc mc--biz" href="../"><span class="l">Hai una</span><span class="w" aria-label="Attività"><span aria-hidden="true">Attivit<span class="mca">a<svg viewBox="0 0 21 12"><path d="M20.8512 7.15L20.3904 11.88L0 4.73L.4608 0L20.8512 7.15Z" fill="currentColor"/></svg></span></span></span><span class="cube" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 29 29 3M9 3h20v20"/></svg></span></a>
-  <a class="mc mc--cr" href="#ctas" data-open-panel data-creator><span class="l">Sei un</span><span class="w" aria-label="Creator"><span aria-hidden="true">CREATOR</span></span><span class="cube" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 29 29 3M9 3h20v20"/></svg></span></a>
+  <a class="mc mc--cr" href="../creator/"><span class="l">Sei un</span><span class="w" aria-label="Creator"><span aria-hidden="true">CREATOR</span></span><span class="cube" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 29 29 3M9 3h20v20"/></svg></span></a>
 </div>
 
 <main id="top">
