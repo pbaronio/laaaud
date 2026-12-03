@@ -335,6 +335,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 .msg .av svg{width:calc(31*var(--p));height:auto;fill:var(--crema)}
 .msg .av svg *{fill:var(--crema)}
 .bub--p{color:#fff}
+.bx .g{will-change:transform;outline:1px solid transparent}
 
 @media (max-width:860px){
   .nav .badge{margin-top:12px}.nav .menu-btn{margin-top:14px}
@@ -535,6 +536,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   }
 
     const menu = $('#menu'), menuBtn = $('#menuBtn');
+  $$('.mc', menu).forEach(c => tilt3d(c, c, {x: 3, y: 2.5, p: 1400}));
   const toggleMenu = open => { if (open === menu.classList.contains('open')) return;
     menu.classList.toggle('open', open); menuBtn.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open); menuBtn.textContent = open ? 'CHIUDI' : 'MENU';
     const page = [$('main'), $('.footer-wrap')], root = document.documentElement, S = innerWidth > 860 ? .45 : .55;
@@ -681,6 +683,19 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     });
   }
 
+  function tilt3d(el, area, o = {}) {
+    if (!G || reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {};
+    const mx = o.x || 10, my = o.y || 8, cl = v => Math.max(-1, Math.min(1, v));
+    gsap.set(el, {transformPerspective: o.p || 900});
+    const rx = gsap.quickTo(el, 'rotationX', {duration: .6, ease: 'power3.out'}), ry = gsap.quickTo(el, 'rotationY', {duration: .6, ease: 'power3.out'});
+    const reset = () => { rx(0); ry(0); el.style.setProperty('--so', 0); };
+    area.addEventListener('mousemove', e => { if (o.on && !o.on()) return; const r = el.getBoundingClientRect();
+      const nx = cl(((e.clientX - r.left) / r.width - .5) * 2), ny = cl(((e.clientY - r.top) / r.height - .5) * 2);
+      rx(-ny * my); ry(nx * mx); el.style.setProperty('--mx', (nx * 50 + 50) + '%'); el.style.setProperty('--my', (ny * 50 + 50) + '%'); el.style.setProperty('--so', 1); });
+    area.addEventListener('mouseleave', reset);
+    return reset;
+  }
+
   function initMap() {
     const mapin = $('#map'); if (!mapin) return;
     const svg = $('svg', mapin), pop = $('#rpop');
@@ -714,6 +729,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
     const AV = ['img/ro1.jpg', 'img/p3.jpg', 'img/ro3.jpg', 'img/ro4.jpg', 'img/p5.jpg', 'img/p8.jpg', 'img/p6.jpg'];
     const avBox = $('.rpop__av', pop), inner = $('.rpop__in', pop);
+    const untilt = tilt3d(inner, mapin, {x: 9, y: 7, on: () => shown});
     avBox.innerHTML = [0, 1, 2].map(() => '<img alt="" loading="lazy">').join('');
     const avs = $$('img', avBox), q = k => $(`[data-rp="${k}"]`, pop);
     let cur = null, shown = false; const cnt = {n: 0, c: 0, m: 0};
@@ -739,12 +755,13 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     const open = id => { const first = !shown; cur = id; shown = true; mark(id); fill(id); place(id, first);
       if (!G || reduce) { pop.style.visibility = 'visible'; pop.style.pointerEvents = 'auto'; inner.style.opacity = 1; return; }
       pop.style.pointerEvents = 'auto';
-      if (first) { gsap.set(pop, {visibility: 'visible'}); gsap.fromTo(inner, {autoAlpha: 0, y: 14, scale: .9, transformOrigin: '50% 100%'}, {autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'expo.out', overwrite: true});
+      if (first) { gsap.set(pop, {visibility: 'visible'}); gsap.fromTo(inner, {autoAlpha: 0, y: 14, scale: .9, transformOrigin: '50% 100%'}, {autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'expo.out', overwrite: 'auto'});
         gsap.fromTo(avs, {scale: 0, x: -10}, {scale: 1, x: 0, duration: .55, ease: 'back.out(2.4)', stagger: .07, delay: .12, overwrite: true}); }
-      else { gsap.fromTo(avs, {scale: .6}, {scale: 1, duration: .5, ease: 'back.out(2.4)', stagger: .06, overwrite: true}); } };
+      else { gsap.fromTo(avs, {scale: .6}, {scale: 1, duration: .5, ease: 'back.out(2.4)', stagger: .06, overwrite: true}); }
+      gsap.fromTo(inner, {rotation: 0, x: 0}, {keyframes: {rotation: [-1.6, 1.4, -1, .8, -.4, 0], x: [-8, 7, -5, 4, -2, 0]}, duration: .6, ease: 'none', overwrite: false}); };
     const close = () => { if (!shown) return; shown = false; cur = null; mark(null); pop.style.pointerEvents = 'none';
       if (!G || reduce) { pop.style.visibility = 'hidden'; inner.style.opacity = 0; return; }
-      gsap.to(inner, {autoAlpha: 0, y: 10, scale: .94, duration: .35, ease: 'power2.in', overwrite: true, onComplete: () => { if (!shown) gsap.set(pop, {visibility: 'hidden'}); }}); };
+      untilt(); gsap.to(inner, {autoAlpha: 0, y: 10, scale: .94, duration: .35, ease: 'power2.in', overwrite: 'auto', onComplete: () => { if (!shown) gsap.set(pop, {visibility: 'hidden'}); }}); };
     const pick = id => id === cur ? close() : open(id);
     regs.forEach(r => { r.addEventListener('click', e => { e.stopPropagation(); pick(r.id); });
       r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(r.id); } }); });
@@ -840,6 +857,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
         intros[k + 1](); }});
     });
     if (document.fonts) document.fonts.ready.then(() => { if (chatTl.duration()) buildChat(); });
+    $$('.bx').forEach(el => tilt3d($('.g', el), el, {x: 8, y: 6, p: 1200}));
   }
 
   initLoader(); initFootWord(); initOrbit();
