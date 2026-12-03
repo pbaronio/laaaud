@@ -228,8 +228,8 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 :root{--p:calc(var(--u)/14.4)}
 .club{position:relative;z-index:1;height:calc(1955*var(--p));background:var(--prugna);overflow:hidden}
 .club h1{position:absolute;left:calc(279*var(--p));top:calc(216*var(--p));width:calc(882*var(--p));text-align:center;font-family:var(--display);font-weight:400;font-size:calc(140*var(--p));line-height:.9;letter-spacing:-.03em;color:var(--crema)}
-.club .sub{position:absolute;left:calc(349*var(--p));top:calc(507*var(--p));width:calc(741*var(--p));text-align:center;font-weight:500;font-size:max(18px,calc(25*var(--p)));line-height:1.1;letter-spacing:-.03em;color:var(--crema)}
-.club .cta-w{position:absolute;left:0;right:0;top:calc(622*var(--p));display:flex;justify-content:center}
+.club .sub{position:absolute;left:calc(349*var(--p));top:calc(545*var(--p));width:calc(741*var(--p));text-align:center;font-weight:500;font-size:max(18px,calc(25*var(--p)));line-height:1.1;letter-spacing:-.03em;color:var(--crema)}
+.club .cta-w{position:absolute;left:0;right:0;top:calc(660*var(--p));display:flex;justify-content:center}
 .club .cta-w .hbtn{background:var(--lilla)}
 .orbit{position:absolute;left:0;right:0;top:calc(790*var(--p));display:flex;justify-content:center;font-size:calc(18.6*var(--p));pointer-events:none}
 .orbit__list{--total:24;--radius:86em;--duration:160s;display:grid;transform-origin:50% var(--radius);animation:orbit-spin var(--duration) linear infinite}
@@ -315,9 +315,9 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 .ctas a:nth-child(1) .t{margin-left:0}
 @media (max-width:860px){
   .club{--p:calc(100vw/430);height:calc(1060*var(--p));overflow:hidden}
-  .club h1{left:0;right:0;width:auto;top:calc(150*var(--p));font-size:calc(96*var(--p))}
-  .club .sub{left:calc(24*var(--p));width:calc(382*var(--p));top:calc(370*var(--p));font-size:calc(19*var(--p))}
-  .club .cta-w{top:calc(500*var(--p))}
+  .club h1{left:0;right:0;width:auto;top:calc(150*var(--p));font-size:calc(68*var(--p))}
+  .club .sub{left:calc(24*var(--p));width:calc(382*var(--p));top:calc(320*var(--p));font-size:calc(19*var(--p))}
+  .club .cta-w{top:calc(440*var(--p))}
   .orbit{top:calc(590*var(--p));font-size:calc(8.2*var(--p))}
   .club .claim{left:calc(24*var(--p));width:calc(382*var(--p));top:calc(860*var(--p));font-size:calc(34*var(--p))}
   .wide{height:calc(300*var(--p))}
@@ -335,6 +335,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   .rete{height:auto}
   .rete .faq{top:auto!important}
 }
+.club h1 .ln:nth-child(2){width:fit-content;margin:.1em auto 0;padding:0 .37em .16em;background:var(--lilla);color:var(--prugna)}
 
 @media (max-width:860px){
   .nav .badge{margin-top:12px}.nav .menu-btn{margin-top:14px}
@@ -855,7 +856,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   if (document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
 
   gsap.set(badge, {autoAlpha: 0}); gsap.set(btn, {autoAlpha: 0});
-  gsap.set('#club h1 .ln > span', {yPercent: 110}); gsap.set('.club .cta-w .hbtn', {autoAlpha: 0, y: 24}); gsap.set('.orbit-card', {scale: .4, opacity: 0});
+  gsap.set('#club h1 .ln > span', {yPercent: 110}); gsap.set('#club h1 .ln:nth-child(2)', {clipPath: 'inset(0% 50% 0% 50%)'}); gsap.set('.club .cta-w .hbtn', {autoAlpha: 0, y: 24}); gsap.set('.orbit-card', {scale: .4, opacity: 0});
   const sub = $('#clubSub'), claim = $('#claim');
   const prep = () => { splitLines(sub); gsap.set('#clubSub .ln > span', {yPercent: 110});
     claim.innerHTML = claim.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
@@ -864,6 +865,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   document.addEventListener('laaaud:loaded', () => {
     const tl = gsap.timeline({defaults: {ease: 'expo.out'}});
     tl.to('#club h1 .ln > span', {yPercent: 0, duration: 1.3, stagger: .1}, 0)
+      .to('#club h1 .ln:nth-child(2)', {clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut'}, 0)
       .to('#clubSub .ln > span', {yPercent: 0, duration: 1.1, stagger: .07}, .3)
       .to('.club .cta-w .hbtn', {autoAlpha: 1, y: 0, duration: 1}, .6)
       .to('.orbit-card', {scale: 1, opacity: 1, duration: 1.6, stagger: {each: .07, from: 'start'}}, .35)
