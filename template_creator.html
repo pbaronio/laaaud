@@ -270,7 +270,8 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 .ph .rec i{width:calc(10*var(--p));height:calc(10*var(--p));border-radius:50%;background:var(--arancio)}
 .tb{background:var(--prugna);border-radius:calc(26*var(--p));box-shadow:0 calc(12*var(--p)) calc(24*var(--p)) rgba(34,2,39,.25)}
 .ti{position:absolute;top:0;left:calc(var(--x)*var(--p));width:calc(38*var(--p));height:calc(88*var(--p));color:var(--crema);cursor:default}
-.ti i{position:absolute;left:0;top:calc(12*var(--p));width:calc(38*var(--p));height:calc(38*var(--p));border-radius:calc(12*var(--p));background:var(--crema)}
+.ti i{position:absolute;left:0;top:calc(12*var(--p));width:calc(38*var(--p));height:calc(38*var(--p));border-radius:calc(12*var(--p));background:var(--crema);display:grid;place-items:center}
+.ti i svg{width:55%;height:55%;fill:var(--prugna)}
 .ti span{position:absolute;left:-50%;right:-50%;letter-spacing:-.01em;top:calc(58*var(--p));text-align:center;font-weight:500;font-size:calc(13*var(--p))}
 .chat{position:absolute;left:calc(30*var(--p));top:calc(22*var(--p));width:calc(472*var(--p));display:flex;flex-direction:column;gap:calc(14*var(--p))}
 .msg{display:flex;align-items:flex-start}
@@ -404,7 +405,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     <h3>Crea contenuti a modo tuo</h3><p>Racconta attività, prova prodotti e realizza video autentici per i social, seguendo le indicazioni del progetto.</p>
     <div class="g" aria-hidden="true">
       <div class="a ph" style="--x:146;--y:292;--w:240;--h:440"><span class="scr"><img src="img/sv2.jpg" alt="" loading="lazy"></span><span class="rec"><i></i><b>REC 0:12</b></span></div>
-      <div class="a tb" style="--x:42;--y:566;--w:448;--h:88"><span class="ti" style="--x:32"><i></i><span>Video</span></span><span class="ti" style="--x:112"><i></i><span>Testo</span></span><span class="ti" style="--x:192"><i></i><span>Musica</span></span><span class="ti" style="--x:272"><i></i><span>Sticker</span></span><span class="ti" style="--x:352"><i></i><span>Filtri</span></span></div>
+      <div class="a tb" style="--x:42;--y:566;--w:448;--h:88"><span class="ti" style="--x:32"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg></i><span>Video</span></span><span class="ti" style="--x:112"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4h-6v12h-4V8H4z"/></svg></i><span>Testo</span></span><span class="ti" style="--x:192"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.2a3.5 3.5 0 1 0 2.5 3.3V7h5V3z"/></svg></i><span>Musica</span></span><span class="ti" style="--x:272"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg></i><span>Sticker</span></span><span class="ti" style="--x:352"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6.5"/><circle cx="15.5" cy="12" r="6.5" fill-opacity=".55"/></svg></i><span>Filtri</span></span></div>
     </div>
   </article>
   <article class="bx bx--c bx3" style="--bx:726;--by:337;--bh:619;--ty:386;--py:485">
