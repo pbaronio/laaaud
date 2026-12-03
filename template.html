@@ -706,10 +706,10 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
         layers.forEach((l, i) => { const tw = gsap.isTweening(l);
           const to = {clipPath: FULL, duration: .85, delay: i * .1, ease: 'expo.out', overwrite: true};
           tw ? gsap.to(l, to) : gsap.fromTo(l, {clipPath: HID[k]}, to); });
-        gsap.to(el, {color: ch, duration: .4, delay: .16, ease: 'power2.out', overwrite: 'auto'}); };
+        if (el._ct) el._ct.kill(); el._ct = gsap.to(el, {color: ch, duration: .4, delay: .16, ease: 'power2.out'}); };
       const leave = p => { const k = side(p);
         [l2, l1].forEach((l, i) => gsap.to(l, {clipPath: HID[k], duration: .75, delay: i * .08, ease: 'expo.inOut', overwrite: true}));
-        gsap.to(el, {color: c0, duration: .4, delay: .1, ease: 'power2.out', overwrite: 'auto'}); };
+        if (el._ct) el._ct.kill(); el._ct = gsap.to(el, {color: c0, duration: .4, delay: .1, ease: 'power2.out'}); };
       el.addEventListener('mouseenter', enter); el.addEventListener('mouseleave', leave);
       el.addEventListener('focus', () => { const r = el.getBoundingClientRect(); enter({clientX: r.left, clientY: r.top + r.height / 2}); });
       el.addEventListener('blur', () => { const r = el.getBoundingClientRect(); leave({clientX: r.right, clientY: r.top + r.height / 2}); });
