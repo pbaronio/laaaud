@@ -339,6 +339,14 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 .bub--p{color:#fff}
 .bx{will-change:transform;outline:1px solid transparent}
 .bento .stage{perspective:1600px}
+@media (min-width:861px){
+.pth--v{height:calc(2040*var(--p))}
+.pth--v .step{left:calc(600*var(--p));top:calc((420 + var(--k)*150)*var(--p));width:calc(520*var(--p));height:calc(150*var(--p));padding-left:calc(48*var(--p))}
+.pth--v .step .bar{position:absolute;left:0;top:0;width:calc(10*var(--p));height:calc(140*var(--p))}
+.pth--v .step .bar i{transform-origin:50% 0;transform:scaleY(0)}
+.pth--v .step .nn{margin-top:calc(4*var(--p))}
+.pth--v .pic2{top:calc(1078*var(--p))}
+}
 
 @media (max-width:860px){
   .nav .badge{margin-top:12px}.nav .menu-btn{margin-top:14px}
@@ -443,10 +451,10 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 <section class="pth" id="percorso" data-bg="lilla" aria-label="Come funziona">
 <div class="stage">
   <h2 aria-label="Tu sii creativo, al resto ci pensiamo noi"><span class="ln"><span>Tu sii creativo, al</span></span><span class="ln"><span>resto ci pensiamo noi</span></span></h2>
-  <div class="step" style="--sx:216"><div class="bar"><i></i></div><b class="nn">01</b><span class="lb2">Candidati</span></div>
-  <div class="step" style="--sx:471"><div class="bar"><i></i></div><b class="nn">02</b><span class="lb2">Entra nel network</span></div>
-  <div class="step" style="--sx:726"><div class="bar"><i></i></div><b class="nn">03</b><span class="lb2">Ricevi un progetto</span></div>
-  <div class="step" style="--sx:981"><div class="bar"><i></i></div><b class="nn">04</b><span class="lb2">Crea e guadagna</span></div>
+  <div class="step" style="--sx:216;--k:0"><div class="bar"><i></i></div><b class="nn">01</b><span class="lb2">Candidati</span></div>
+  <div class="step" style="--sx:471;--k:1"><div class="bar"><i></i></div><b class="nn">02</b><span class="lb2">Entra nel network</span></div>
+  <div class="step" style="--sx:726;--k:2"><div class="bar"><i></i></div><b class="nn">03</b><span class="lb2">Ricevi un progetto</span></div>
+  <div class="step" style="--sx:981;--k:3"><div class="bar"><i></i></div><b class="nn">04</b><span class="lb2">Crea e guadagna</span></div>
 </div>
 <figure class="pic2" aria-hidden="true"><img src="../img/menu.jpg" alt=""></figure>
 </section>
@@ -865,6 +873,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     let lw = innerWidth; addEventListener('resize', () => { if (shown && Math.abs(innerWidth - lw) > 0) { lw = innerWidth; place(cur, true); } });
   }
+  const PV = /verticale/.test(location.search); if (PV) $('.pth').classList.add('pth--v');
   const club = $('#club'), badge = $('#navBadge'), btn = $('#menuBtn');
   const sc = () => Math.min(innerWidth, 1680) / 1440;
 
@@ -997,8 +1006,8 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     }
     const r = gsap.timeline({scrollTrigger: {trigger: '#rete', start: D ? 'top 70%' : 'top 80%', end: 'top 5%', scrub: .6}});
     $$('.rete .nums b').forEach((b, k) => { const o = {v: 0}; b.textContent = '0'; r.to(o, {v: +b.dataset.to, duration: .9, ease: 'none', onUpdate: () => b.textContent = Math.round(o.v)}, k * .12); });
-    const stp = gsap.timeline({scrollTrigger: {trigger: '.pth', start: D ? 'top 55%' : 'top 40%', end: D ? 'top -5%' : 'top -30%', scrub: .7}});
-    $$('.step').forEach((s, k) => { stp.to($('.bar i', s), {scaleX: 1, duration: 1, ease: 'none'}, k * 1).fromTo([$('.nn', s), $('.lb2', s)], {y: 40, opacity: .15}, {y: 0, opacity: 1, duration: .6, stagger: .08, ease: 'power2.out'}, k * 1); });
+    const VV = PV && D, stp = gsap.timeline({scrollTrigger: {trigger: '.pth', start: VV ? 'top 45%' : D ? 'top 55%' : 'top 40%', end: VV ? 'top -40%' : D ? 'top -5%' : 'top -30%', scrub: .7}});
+    $$('.step').forEach((s, k) => { stp.to($('.bar i', s), {[VV ? 'scaleY' : 'scaleX']: 1, duration: 1, ease: 'none'}, k * 1).fromTo([$('.nn', s), $('.lb2', s)], {y: 40, opacity: .15}, {y: 0, opacity: 1, duration: .6, stagger: .08, ease: 'power2.out'}, k * 1); });
   });
 
   initBento();
