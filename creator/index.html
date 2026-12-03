@@ -217,6 +217,8 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 @media (hover: none) and (pointer: coarse){.tip{display:none}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mc,.rpop__in{will-change:transform;outline:1px solid transparent}
+.mc::after,.rpop__in::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.38),rgba(255,255,255,0) 55%);opacity:var(--so,0);transition:opacity .4s;mix-blend-mode:soft-light}
 
 .hbtn{display:inline-flex;align-items:center;position:relative;overflow:hidden;height:max(44px,calc(3.82*var(--u)));padding:0 max(18px,calc(1.81*var(--u)));background:var(--arancio);color:var(--prugna);font-weight:700}
 .hbtn:not(.eb-on):hover{background:var(--crema)}
