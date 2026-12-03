@@ -818,6 +818,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     const motion = G && !reduce;
     let open = false;
     if (motion) gsap.set(tilt, {transformPerspective: 900, transformOrigin: '50% 60%'});
+    const rx = motion ? gsap.quickTo(tilt, 'rotationX', {duration: .6, ease: 'power3.out'}) : () => {}, ry = motion ? gsap.quickTo(tilt, 'rotationY', {duration: .6, ease: 'power3.out'}) : () => {};
     const fit = () => { tip.style.setProperty('--sx', '0px'); tip.style.setProperty('--ax', '0px');
       const r = tip.getBoundingClientRect(), m = 12; let dx = 0;
       if (r.left < m) dx = m - r.left; else if (r.right > innerWidth - m) dx = innerWidth - m - r.right;
@@ -829,12 +830,11 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
       gsap.fromTo(shake, {rotation: 0, x: 0}, {keyframes: {rotation: [-1.6, 1.4, -1, .8, -.4, 0], x: [-8, 7, -5, 4, -2, 0]}, duration: .6, ease: 'none', overwrite: 'auto'}); };
     const hide = () => { if (!open) return; open = false;
       if (!motion) { card.style.opacity = 0; root.classList.remove('is-open'); return; }
-      gsap.killTweensOf(card); gsap.to(tilt, {rotationX: 0, rotationY: 0, duration: .4, ease: 'power3.out', overwrite: 'auto'});
+      gsap.killTweensOf(card); rx(0); ry(0);
       gsap.to(card, {autoAlpha: 0, y: 12, scale: .94, duration: .35, ease: 'power2.in', onComplete: () => { if (!open) root.classList.remove('is-open'); }}); };
     if (fine) {
       root.addEventListener('mouseenter', show); root.addEventListener('mouseleave', hide);
       if (motion) {
-        const rx = gsap.quickTo(tilt, 'rotationX', {duration: .6, ease: 'power3.out'}), ry = gsap.quickTo(tilt, 'rotationY', {duration: .6, ease: 'power3.out'});
         const cl = v => Math.max(-1, Math.min(1, v));
         root.addEventListener('mousemove', e => { if (!open) return; const r = card.getBoundingClientRect(); const nx = cl(((e.clientX - r.left) / r.width - .5) * 2), ny = cl(((e.clientY - r.top) / r.height - .5) * 2);
           rx(-ny * 11); ry(nx * 13); card.style.setProperty('--mx', (nx * 50 + 50) + '%'); card.style.setProperty('--my', (ny * 50 + 50) + '%'); card.style.setProperty('--so', 1); });
