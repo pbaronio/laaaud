@@ -901,7 +901,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     let lw = innerWidth; addEventListener('resize', () => { if (shown && Math.abs(innerWidth - lw) > 0) { lw = innerWidth; place(cur, true); } });
   }
-  const PV = true; if (PV) { $('.pth').classList.add('pth--v'); $('.pth h2').innerHTML = ['Dalla candidatura', 'al tuo primo', 'progetto'].map(t => `<span class="ln"><span>${t}</span></span>`).join(''); }
+  const PV = true; if (PV) { $('.pth').classList.add('pth--v'); $('.pth h2').innerHTML = ['Dalla', 'candidatura al', 'tuo primo', 'progetto'].map(t => `<span class="ln"><span>${t}</span></span>`).join(''); }
   const club = $('#club'), badge = $('#navBadge'), btn = $('#menuBtn');
   const sc = () => Math.min(innerWidth, 1680) / 1440;
 
