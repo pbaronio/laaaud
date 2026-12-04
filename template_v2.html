@@ -307,6 +307,8 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 .rpop__in::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.38),rgba(255,255,255,0) 55%);opacity:var(--so,0);transition:opacity .4s;mix-blend-mode:soft-light}
 @media (min-width:861px){.srv{--u:calc(min(1vw,16.8px)*.8)}.srv .stage{left:calc(var(--o) + 12.5*var(--u));right:calc(var(--o) + 12.5*var(--u))}}
 .srv .im{will-change:transform;outline:1px solid transparent}
+.panel form .hbtn{justify-self:start;margin-top:12px;border:0;cursor:pointer}
+.panel .box > .hbtn{margin-top:1vh}
 </style>
 </head>
 <body>
@@ -435,7 +437,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
       <label for="f3" class="biz">Azienda<input id="f3"></label>
       <label for="f4">Email<input id="f4" type="email"></label>
       <label for="f5" class="biz">Sede aziendale<input id="f5"></label>
-      <button  class="pill" type="submit"><span class="pill__bg"></span><span class="pill__hover is--first"></span><span class="pill__hover is--second"></span><span class="pill__text">invia</span></button>
+      <button class="lb hbtn" type="submit" data-echo="#A981F2,#220227,#FFF1E0">Invia</button>
       <p class="ok" id="ok" role="status">Grazie! È una demo: il modulo non invia ancora nulla.</p>
     </form>
   </div>
@@ -451,7 +453,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     <span class="mono">cosa ottieni</span>
     <ul class="sv-list" id="svList"></ul>
     <p class="sv-price" id="svPrice"></p>
-    <a href="#ctas" class="pill" data-open-panel><span class="pill__bg"></span><span class="pill__hover is--first"></span><span class="pill__hover is--second"></span><span class="pill__text">let’s start</span></a>
+    <a href="#ctas" class="lb hbtn" data-open-panel data-echo="#A981F2,#220227,#FFF1E0">Parliamo del tuo progetto</a>
   </div>
 </div>
 
