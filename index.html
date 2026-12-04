@@ -683,21 +683,26 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   function initCities() {
     const sec = $('#citta'), world = $('#world');
     const M = typeof Matter !== 'undefined' ? Matter : null;
-    const make = () => { world.innerHTML = ''; const n = isM() ? 11 : 20;
+    const make = () => { world.innerHTML = ''; const n = isM() ? 11 : innerHeight < 800 ? 15 : 20;
       return CITIES.slice(0, n).map((c, i) => { const el = document.createElement('div'); const tz = i % 3 === 1;
         el.setAttribute('data-grow', ''); el.className = 'blk ' + ['p', 'l', 'p', 'a', 'l'][i % 5] + (tz ? ' tz' : ''); el.textContent = c; world.appendChild(el); return {el, tz}; }); };
     if (!M || reduce || !G) { sec.classList.add('static'); make().forEach(b => { if (b.tz) b.el.style.clipPath = 'polygon(12% 0,88% 0,100% 100%,0 100%)'; }); return; }
     const {Engine, Bodies, Body, Composite, Constraint, Query, Sleeping} = M;
     const engine = Engine.create({enableSleeping: false, positionIterations: 10, velocityIterations: 8}); engine.gravity.y = 1.4;
-    let blocks = [], walls = [], dropped = false, active = false, drag = null, calls = [];
+    let txt = null, blocks = [], walls = [], dropped = false, active = false, drag = null, calls = [];
     const SLOPE = .14;
     const buildWalls = () => { walls.forEach(w => Composite.remove(engine.world, w)); const W = sec.clientWidth, H = sec.clientHeight, t = 200;
       walls = [Bodies.rectangle(W / 2, H + t / 2, W * 3, t, {isStatic: true}), Bodies.rectangle(-t / 2, H / 2 - 1500, t, H + 3000, {isStatic: true}), Bodies.rectangle(W + t / 2, H / 2 - 1500, t, H + 3000, {isStatic: true})];
+      const inf = $('.info', sec), sr = sec.getBoundingClientRect(), ir = inf.getBoundingClientRect(), pad = 14;
+      txt = {l: ir.left - sr.left - pad, r: ir.right - sr.left + pad, t: ir.top - sr.top - pad, b: ir.bottom - sr.top + pad};
+      if (!isM()) walls.push(Bodies.rectangle((txt.l + txt.r) / 2, (txt.t + txt.b) / 2, txt.r - txt.l, txt.b - txt.t, {isStatic: true, friction: .05}));
       Composite.add(engine.world, walls); };
     const build = () => { blocks.forEach(b => Composite.remove(engine.world, b.body)); blocks = [];
       const W = sec.clientWidth;
       make().forEach(({el, tz}, i) => { const w = el.offsetWidth, h = el.offsetHeight;
-        const x = w / 2 + Math.random() * Math.max(1, W - w), y = -h * 1.2;
+        const m = isM(), under = m || (i % 2 && sec.clientHeight - txt.b > h * 2.2);
+        const minX = under && !m ? txt.l : 0, maxX = m || under ? W : Math.max(w + 10, txt.l - 10);
+        const x = minX + w / 2 + Math.random() * Math.max(1, maxX - minX - w), y = under ? txt.b + h * .6 + Math.random() * h : -h * 1.2;
         const opts = {restitution: .05, friction: .25, frictionStatic: .4, frictionAir: .01, slop: .01, density: .002, angle: (Math.random() - .5) * .35};
         const body = tz ? Bodies.trapezoid(x, y, w, h, SLOPE, opts) : Bodies.rectangle(x, y, w, h, opts);
         if (tz) el.style.clipPath = `polygon(${SLOPE * 100}% 0,${100 - SLOPE * 100}% 0,100% 100%,0 100%)`;
