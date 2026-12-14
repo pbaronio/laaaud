@@ -80,13 +80,14 @@ body.menu-on .hero .big{margin-top:var(--sy,0px)}
 .tx p+p{margin-top:1.2em}
 .st{font-weight:700;line-height:.94;letter-spacing:-.05em}
 
-.rete{position:relative;z-index:2;color:var(--crema);background:var(--prugna);height:calc(106*var(--u))}
-.rete .nums{position:absolute;left:calc(13*var(--u));top:calc(4.67*var(--u));width:calc(22*var(--u))}
+.rete{--rt:calc(12*var(--u));position:relative;z-index:2;color:var(--crema);background:var(--prugna);height:calc(106*var(--u) + var(--rt))}
+.rete .rt{position:absolute;left:calc(13*var(--u));top:calc(4.67*var(--u));width:calc(62*var(--u));font-size:calc(4.2*var(--u))}
+.rete .nums{position:absolute;left:calc(13*var(--u));top:calc(4.67*var(--u) + var(--rt));width:calc(22*var(--u))}
 .rete .nums > div{height:calc(16.11*var(--u))}
 .rete .nums b{display:block;font-family:var(--display);font-weight:400;font-size:calc(14.58*var(--u));line-height:.8;color:var(--arancio);font-variant-numeric:tabular-nums}
 .rete .nums > div:first-child b{font-size:calc(12.5*var(--u));line-height:.81}
 .rete .nums span{display:block;margin:calc(1.6*var(--u)) 0 0 calc(.28*var(--u))}
-.rete .map{position:absolute;left:calc(26*var(--u));top:calc(4.67*var(--u));width:calc(70.62*var(--u));height:calc(53.12*var(--u))}
+.rete .map{position:absolute;left:calc(26*var(--u));top:calc(4.67*var(--u) + var(--rt));width:calc(70.62*var(--u));height:calc(53.12*var(--u))}
 .rete .mapin{position:absolute;top:0;bottom:0;left:50%;aspect-ratio:610/793;transform:translateX(-50%)}
 .rete .mapin > svg{width:100%;height:100%;overflow:visible}
 .reg{fill:#2E0A35;stroke:#A981F2;stroke-width:1;stroke-linejoin:round;cursor:pointer;outline:none;transition:fill .5s cubic-bezier(.625,.05,0,1),stroke-width .3s}
@@ -109,8 +110,9 @@ body.menu-on .hero .big{margin-top:var(--sy,0px)}
 .rpop__club{display:block;margin-top:max(6px,calc(.5*var(--u)));font-family:var(--display);font-weight:400;font-size:max(30px,calc(3.25*var(--u)));line-height:.8;white-space:nowrap}
 .rpop__club span{display:block}
 .rete .mapin > img{object-fit:contain}
-.faq{position:absolute;left:calc(13*var(--u));top:calc(66*var(--u));width:calc(72*var(--u));display:grid;grid-template-columns:calc(28*var(--u)) 1fr}
+.faq{position:absolute;left:calc(13*var(--u));top:calc(66*var(--u) + var(--rt));width:calc(72*var(--u));display:grid;grid-template-columns:calc(28*var(--u)) 1fr}
 .faq h2{font-size:calc(3.06*var(--u));width:calc(25.3*var(--u))}
+.faq .fs{margin-top:calc(1.4*var(--u));width:calc(22*var(--u));font-size:max(14px,calc(1.04*var(--u)));line-height:1.3;color:rgba(255,241,224,.6)}
 .faq ul{list-style:none;margin-top:calc(1.38*var(--u));border-bottom:1px solid rgba(255,241,224,.3)}
 .faq li{border-top:1px solid rgba(255,241,224,.3)}
 .faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:calc(2*var(--u));padding:max(12px,calc(1.1*var(--u))) 0;font-size:max(15px,calc(1.25*var(--u)));font-weight:500;text-align:left}
@@ -185,10 +187,12 @@ body.menu-on .hero .big{margin-top:var(--sy,0px)}
 .panel.open{pointer-events:auto}.panel.open .veil{opacity:1}.panel.open .box{transform:none}
 .panel h3{font-size:44px;line-height:1;letter-spacing:-.03em;font-weight:500;margin:4vh 0 2vh}
 .panel p{opacity:.7;margin-bottom:4vh}
-.panel form{display:grid;gap:22px}
+.panel form{display:grid;gap:14px}
 .panel label{display:grid;gap:6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
-.panel input{font:inherit;font-size:20px;letter-spacing:0;text-transform:none;border:0;border-bottom:1.5px solid rgba(34,2,39,.3);background:none;padding:6px 0;color:var(--prugna)}
-.panel input:focus{outline:0;border-bottom-color:var(--arancio)}
+.panel input,.panel textarea{font:inherit;font-size:20px;letter-spacing:0;text-transform:none;border:0;border-bottom:1.5px solid rgba(34,2,39,.3);background:none;padding:6px 0;color:var(--prugna)}
+.panel textarea{resize:none;display:block;width:100%;line-height:1.25;overflow:hidden}
+.panel .crt{display:none}
+.panel input:focus,.panel textarea:focus{outline:0;border-bottom-color:var(--arancio)}
 .panel .close{position:absolute;right:24px;top:24px;font-size:28px}
 .panel .sv-list{list-style:none;margin:1.5vh 0 4vh;border-top:1px solid #DCCFC4}.panel .sv-list li{padding:14px 0;border-bottom:1px solid #DCCFC4;font-weight:500}.panel .sv-price{opacity:1;font-weight:500;margin-bottom:2vh}.panel .sv-price:empty{display:none}
 .panel .ok{display:none;color:var(--arancio);font-weight:500}.panel .ok.show{display:block}
@@ -263,7 +267,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 .bx--l{background:var(--lilla)}
 .bx--c{background:var(--crema)}
 .bx h3,.bx > p{position:absolute;left:calc(23.6*var(--p));width:calc(483*var(--p));z-index:3;font-weight:500}
-.bx h3{top:calc(var(--ty)*var(--p));font-size:calc(46*var(--p));line-height:.9;letter-spacing:-.04em}
+.bx h3{top:calc(var(--ty)*var(--p));font-size:calc(46*var(--p));line-height:.9;letter-spacing:-.04em;text-wrap:balance}
 .bx > p{top:calc(var(--py)*var(--p));font-size:calc(24*var(--p));line-height:1.13;letter-spacing:-.03em}
 .g{position:absolute;inset:0;z-index:1}
 .bx .a{position:absolute;left:calc(var(--x)*var(--p));top:calc(var(--y)*var(--p));width:calc(var(--w)*var(--p));height:calc(var(--h)*var(--p))}
@@ -320,8 +324,10 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 .step .lb2{display:block;margin-top:calc(14*var(--p));font-weight:500;font-size:calc(24*var(--p));line-height:1;letter-spacing:-.04em}
 .pic2{position:absolute;left:0;right:0;top:calc(690*var(--p));height:calc(962*var(--p));overflow:hidden}
 .pic2 img{height:118%;object-position:50% 30%;will-change:transform}
-.rete{height:calc(122.9*var(--u))}
-.rete .faq{top:calc(74.8*var(--u))}
+.rete{--rt:calc(18.5*var(--u));height:calc(122.9*var(--u) + var(--rt))}
+.rete .faq{top:calc(74.8*var(--u) + var(--rt))}
+.rete .rcta{position:absolute;left:calc(13*var(--u));top:calc(15.4*var(--u))}
+.rete .rcta .hbtn{background:var(--lilla)}
 .ctas a:nth-child(1):not(:hover){background:var(--lilla)}
 .ctas a:nth-child(1) .t{margin-left:0}
 @media (max-width:860px){
@@ -344,6 +350,9 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   .pic2{position:relative;top:auto;height:calc(520*var(--p));margin-top:calc(70*var(--p))}
   .rete{height:auto}
   .rete .faq{top:auto!important}
+  .rete .rt{position:relative;left:auto;top:auto;width:auto;font-size:calc(8.4*var(--u));margin:0 0 6vh}
+  .rete .rcta{position:relative;left:auto;top:auto;margin:-2vh 0 6vh}
+  .faq .fs{width:auto;margin-top:1.5vh;font-size:15px}
 }
 .club h1 .ln:nth-child(2){width:fit-content;margin:.1em auto 0;padding:0 .37em .16em;background:var(--lilla);color:var(--prugna)}
 .msg .av svg{width:calc(31*var(--p));height:auto;fill:var(--crema)}
@@ -425,11 +434,11 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
 <section class="club" id="club" data-bg="prugna" aria-label="Entra nel club dei creator">
 <div class="stage">
-  <h1 aria-label="Entra nel club dei creator Laaaud!"><span class="ln"><span>Entra nel club dei</span></span><span class="ln"><span>creator Laaaud!</span></span></h1>
-  <p class="sub" id="clubSub">Ti piace creare video? Con Laaaud puoi collaborare con negozi, ristoranti e aziende della tua zona e guadagnare realizzando contenuti per i loro social.</p>
-  <div class="cta-w"><a href="#ctas" class="lb hbtn" data-open-panel data-creator data-echo="#FFF1E0,#FF5A29,#220227">Candidati al club</a></div>
+  <h1 aria-label="Entra nel club"><span class="ln"><span>Entra</span></span><span class="ln"><span>nel club</span></span></h1>
+  <p class="sub" id="clubSub">Sei un creator o vuoi diventarlo? Con Laaaud inizi subito a collaborare con negozi, ristoranti e aziende della tua zona, realizzando contenuti per i loro canali social.</p>
+  <div class="cta-w"><a href="#ctas" class="lb hbtn" data-open-panel data-creator data-echo="#FFF1E0,#FF5A29,#220227">Candidati ora</a></div>
   <div class="orbit" aria-hidden="true"><div class="orbit__list" data-orbit-list><div class="orbit__item"><div class="orbit-card"><div class="orbit-card__media"><img src="img/n/cr-senior.jpg" alt="" loading="lazy"></div></div></div><div class="orbit__item"><div class="orbit-card"><div class="orbit-card__media"><img src="img/n/cr-food.jpg" alt="" loading="lazy"></div></div></div><div class="orbit__item"><div class="orbit-card"><div class="orbit-card__media"><img src="img/n/ciclofficina.jpg" alt="" loading="lazy"></div></div></div><div class="orbit__item"><div class="orbit-card"><div class="orbit-card__media"><img src="img/n/pizzeria.jpg" alt="" loading="lazy"></div></div></div><div class="orbit__item"><div class="orbit-card"><div class="orbit-card__media"><img src="img/n/cr-videomaker.jpg" alt="" loading="lazy"></div></div></div><div class="orbit__item"><div class="orbit-card"><div class="orbit-card__media"><img src="img/n/cr-outdoor.jpg" alt="" loading="lazy"></div></div></div><div class="orbit__item"><div class="orbit-card"><div class="orbit-card__media"><img src="img/n/cr-libreria.jpg" alt="" loading="lazy"></div></div></div><div class="orbit__item"><div class="orbit-card"><div class="orbit-card__media"><img src="img/n/ceramista.jpg" alt="" loading="lazy"></div></div></div><div class="orbit__item"><div class="orbit-card"><div class="orbit-card__media"><img src="img/n/cr-laptop.jpg" alt="" loading="lazy"></div></div></div><div class="orbit__item"><div class="orbit-card"><div class="orbit-card__media"><img src="img/n/cr-ristorante.jpg" alt="" loading="lazy"></div></div></div><div class="orbit__item"><div class="orbit-card"><div class="orbit-card__media"><img src="img/n/cr-trattoria.jpg" alt="" loading="lazy"></div></div></div><div class="orbit__item"><div class="orbit-card"><div class="orbit-card__media"><img src="img/n/barbiere.jpg" alt="" loading="lazy"></div></div></div></div></div>
-  <p class="claim" id="claim">Se sai creare video di qualità e conosci il tuo territorio, Laaaud ti mette in contatto con attività e aziende che cercano professionisti come te.</p>
+  <p class="claim" id="claim">Crei video? Conosci la tua zona come le tue tasche? Entra nel club e trova le attività del tuo territorio che cercano creator come te.</p>
 </div>
 </section>
 
@@ -437,19 +446,19 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
 <section class="bento" id="vantaggi" data-bg="prugna" aria-label="Cosa ottieni">
 <div class="stage">
-  <article class="bx bx--l bx1" style="--bx:180;--by:208;--bh:619;--ty:47;--py:149">
-    <h3>Collabora con le attività vicino a te</h3><p>Ti proponiamo collaborazioni con negozi, ristoranti e aziende della tua zona, selezionati in base al tuo profilo e al tipo di contenuti che realizzi.</p>
+  <article class="bx bx--l bx1" style="--bx:180;--by:208;--bh:619;--ty:47;--py:108">
+    <h3>Ai clienti pensiamo noi</h3><p>Ti proponiamo collaborazioni con negozi, ristoranti e aziende del tuo territorio. Settore, tono di voce e tipo di contenuti: troviamo il cliente perfetto per i tuoi contenuti.</p>
     <div class="g" aria-hidden="true"><div class="a shop shop--1" style="--x:36;--y:308;--w:400;--h:85"><img class="ico" src="img/shop-panificio.jpg" alt="" loading="lazy"><b class="nm">Panificio Rossi</b><span class="ds">a 400 m da te</span><span class="pl">Collabora</span></div><div class="a shop shop--2" style="--x:96;--y:393;--w:400;--h:90"><img class="ico" src="img/shop-bar.jpg" alt="" loading="lazy"><b class="nm">Bar Centrale</b><span class="ds">a 900 m da te</span><span class="pl">Collabora</span></div><div class="a shop shop--3" style="--x:56;--y:476;--w:400;--h:90"><img class="ico" src="img/shop-osteria.jpg" alt="" loading="lazy"><b class="nm">Osteria Vecchia</b><span class="ds">a 1,2 km da te</span><span class="pl">Collabora</span></div></div>
   </article>
   <article class="bx bx--c bx2" style="--bx:180;--by:847;--bh:690;--ty:34;--py:90">
-    <h3>Crea video con il tuo stile</h3><p>Visita un locale, prova un prodotto o racconta un’attività attraverso i tuoi video. Ti diamo le indicazioni su cosa realizzare, lasciandoti spazio per le tue idee.</p>
+    <h3>Usa il tuo stile</h3><p>Visita un locale, prova un prodotto o racconta un’attività dal tuo punto di vista. Gli obiettivi del video sono decisi dal cliente, lo stile del video lo decidi tu.</p>
     <div class="g" aria-hidden="true">
       <div class="a ph" style="--x:146;--y:292;--w:240;--h:440"><span class="scr"><img src="img/n/fiorista.jpg" alt="" loading="lazy"></span><span class="rec"><i></i><b>REC 0:12</b></span></div>
       <div class="a tb" style="--x:42;--y:566;--w:448;--h:88"><span class="ti" style="--x:32"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 9-14 9z"/></svg></i><span>Video</span></span><span class="ti" style="--x:112"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v4h-6v12h-4V8H4z"/></svg></i><span>Testo</span></span><span class="ti" style="--x:192"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v11.2a3.5 3.5 0 1 0 2.5 3.3V7h5V3z"/></svg></i><span>Musica</span></span><span class="ti" style="--x:272"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg></i><span>Sticker</span></span><span class="ti" style="--x:352"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="12" r="6.5"/><circle cx="15.5" cy="12" r="6.5" fill-opacity=".55"/></svg></i><span>Filtri</span></span></div>
     </div>
   </article>
-  <article class="bx bx--c bx3" style="--bx:726;--by:337;--bh:619;--ty:427;--py:485">
-    <h3>Ai clienti pensiamo noi</h3><p>Non devi cercare clienti o gestire le collaborazioni. Ti proponiamo i progetti, ti spieghiamo cosa fare e ti seguiamo fino alla consegna dei video.</p>
+  <article class="bx bx--c bx3" style="--bx:726;--by:337;--bh:619;--ty:386;--py:485">
+    <h3>E ti seguiamo in ogni fase</h3><p>Con Laaaud hai sempre una persona reale che ti affianca, dal brief alla consegna dei video finiti.</p>
     <div class="g" aria-hidden="true"><div class="chat">
       <div class="msg msg--l"><span class="av">{{LOGO_LETTERS}}</span><span class="bub bub--a">Nuova proposta: Panificio Rossi, sabato mattina.</span></div>
       <div class="msg msg--r"><span class="bub bub--p">Ci sono! Che tono vogliono?</span></div>
@@ -458,7 +467,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     </div></div>
   </article>
   <article class="bx bx--l bx4" style="--bx:726;--by:973;--bh:564;--ty:348;--py:442">
-    <h3>Guadagna per ogni video che realizzi</h3><p>Prima di accettare un progetto sai già cosa dovrai fare e quanto riceverai. Sei tu a scegliere quali collaborazioni accettare.</p>
+    <h3>Guadagna con ogni video</h3><p>Prima di accettare ogni progetto sai già cosa ti viene chiesto e il compenso finale. Tu sei libero di scegliere le collaborazioni che preferisci.</p>
     <div class="g" aria-hidden="true">
       <div class="a list4" style="--x:40;--y:56;--w:452;--h:252"><div class="rw" style="--ry:14"><span class="stc s-p" aria-hidden="true">✓</span><span class="tx4"><span><b class="nm4">Panificio Rossi</b><span class="sb4">Video consegnato</span></span></span><span class="chip s-p">Pagato</span></div><div class="rw" style="--ry:90"><span class="stc s-a" aria-hidden="true">…</span><span class="tx4"><span><b class="nm4">Bar Centrale</b><span class="sb4">Video in revisione</span></span></span><span class="chip s-a">In arrivo</span></div><div class="rw" style="--ry:166"><span class="stc s-n" aria-hidden="true">+</span><span class="tx4"><span><b class="nm4">Osteria Vecchia</b><span class="sb4">Proposta ricevuta</span></span></span><span class="chip s-n">Nuovo</span></div></div>
       <div class="burst"><svg viewBox="0 0 100 100"><polygon points="50.00,0.00 61.39,7.50 75.00,6.70 81.11,18.89 93.30,25.00 92.50,38.61 100.00,50.00 92.50,61.39 93.30,75.00 81.11,81.11 75.00,93.30 61.39,92.50 50.00,100.00 38.61,92.50 25.00,93.30 18.89,81.11 6.70,75.00 7.50,61.39 0.00,50.00 7.50,38.61 6.70,25.00 18.89,18.89 25.00,6.70 38.61,7.50"/></svg><b>Nuovi<br>progetti</b></div>
@@ -470,16 +479,18 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 <section class="pth" id="percorso" data-bg="lilla" aria-label="Come funziona">
 <div class="stage">
   <h2 aria-label="Dalla candidatura al tuo primo progetto"><span class="ln"><span>Dalla candidatura al</span></span><span class="ln"><span>tuo primo progetto</span></span></h2>
-  <div class="step" style="--sx:216;--k:0"><div class="bar"><i></i></div><b class="nn">01</b><span class="lb2">Invia la tua candidatura</span><span class="ds2">Raccontaci qualcosa di te, indicaci dove vivi e condividi i tuoi profili social.</span></div>
-  <div class="step" style="--sx:471;--k:1"><div class="bar"><i></i></div><b class="nn">02</b><span class="lb2">Entra nel club</span><span class="ds2">Valutiamo i tuoi contenuti e, se il tuo profilo è adatto, entri nella nostra rete di creator.</span></div>
-  <div class="step" style="--sx:726;--k:2"><div class="bar"><i></i></div><b class="nn">03</b><span class="lb2">Scegli le tue collaborazioni</span><span class="ds2">Ricevi le nostre proposte con tutte le informazioni sul progetto, sui video da realizzare e sul compenso.</span></div>
-  <div class="step" style="--sx:981;--k:3"><div class="bar"><i></i></div><b class="nn">04</b><span class="lb2">Realizza i video e guadagna</span><span class="ds2">Gira i contenuti seguendo le indicazioni ricevute, consegnali e ricevi il tuo compenso.</span></div>
+  <div class="step" style="--sx:216;--k:0"><div class="bar"><i></i></div><b class="nn">01</b><span class="lb2">Presentati</span><span class="ds2">Raccontaci chi sei, dove vivi e mostraci i tuoi profili e i tuoi video.</span></div>
+  <div class="step" style="--sx:471;--k:1"><div class="bar"><i></i></div><b class="nn">02</b><span class="lb2">Entra</span><span class="ds2">Se il tuo profilo rispetta tutti i requisiti, diventi parte del nostro club di creator.</span></div>
+  <div class="step" style="--sx:726;--k:2"><div class="bar"><i></i></div><b class="nn">03</b><span class="lb2">Scegli</span><span class="ds2">Ti proponiamo sempre nuovi progetti e te li raccontiamo nel dettaglio. Tu sei sempre libero di accettare solo quelli più giusti per te.</span></div>
+  <div class="step" style="--sx:981;--k:3"><div class="bar"><i></i></div><b class="nn">04</b><span class="lb2">Crea</span><span class="ds2">Trova le idee per i tuoi video, gira i contenuti, consegnali e ricevi il tuo compenso.</span></div>
 </div>
 <figure class="pic2" aria-hidden="true"><img src="img/n/creator-gruppo.jpg" alt=""></figure>
 </section>
 
 <section class="rete" id="rete" data-bg="prugna">
 <div class="stage">
+  <h2 class="st rt">Conosci nuove persone, fai rete con i creator della tua zona.</h2>
+  <div class="rcta"><a href="#ctas" class="lb hbtn" data-open-panel data-creator data-echo="#FFF1E0,#FF5A29,#220227">Entra nel club</a></div>
   <div class="nums">
     <div><b data-to="200">200</b><span class="mono">comuni</span></div>
     <div><b data-to="20">20</b><span class="mono">regioni</span></div>
@@ -490,7 +501,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
       <div class="rpop" id="rpop" aria-live="polite"><span class="rpop__in"><span class="rpop__top"><span class="rpop__av"></span><span class="rpop__n">+<span data-rp="n">0</span> Creator</span></span><span class="rpop__club"><span>Club</span><span data-rp="club"></span></span></span></div>
   </div></div>
   <div class="faq">
-    <h2 class="st">Domande<br>ricevute spesso.</h2>
+    <div class="fh"><h2 class="st">Abbiamo sempre la risposta pronta</h2><p class="fs">Hai altre domande? Scrivici, siamo pronti a rispondere!</p></div>
     <ul>
       <li class="on"><button aria-expanded="true">Devo essere un creator professionista?<b aria-hidden="true">+</b></button><div class="a"><p>No, basta saper realizzare video con il proprio smartphone. Valuteremo i tuoi contenuti quando riceveremo la candidatura.</p></div></li>
       <li><button aria-expanded="false">Quanto posso guadagnare?<b aria-hidden="true">+</b></button><div class="a"><p>Il compenso varia in base al progetto e ai contenuti richiesti. Saprai sempre quanto riceverai prima di accettare una collaborazione.</p></div></li>
@@ -519,17 +530,21 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
 <div class="panel" id="panel" aria-hidden="true">
   <div class="veil" data-close></div>
-  <div class="box" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+  <div class="box" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="panelTitle">
     <button class="close" data-close aria-label="Chiudi">×</button>
-    <span class="mono" id="panelLab">Contatti</span>
-    <h3 id="panelTitle">Parliamo del tuo progetto.</h3>
-    <p id="panelText">Dicci dove vuoi arrivare: troviamo i creator giusti, lì.</p>
+    <span class="mono" id="panelLab">Per la tua attività</span>
+    <h3 id="panelTitle">Conosciamoci meglio</h3>
+    <p id="panelText">Parlaci della tua azienda, di cosa vuoi raccontare e a chi vuoi arrivare. Insieme troviamo la soluzione migliore per il tuo business.</p>
     <form id="form" novalidate>
       <label for="f1">Nome<input id="f1"></label>
       <label for="f2">Cognome<input id="f2"></label>
       <label for="f3" class="biz">Azienda<input id="f3"></label>
       <label for="f4">Email<input id="f4" type="email"></label>
       <label for="f5" class="biz">Sede aziendale<input id="f5"></label>
+      <label for="f6" class="biz">Raccontaci cosa rende speciale la tua attività<textarea id="f6" rows="1"></textarea></label>
+      <label for="f7" class="biz">Raccontaci i tuoi obiettivi<textarea id="f7" rows="1"></textarea></label>
+      <label for="f8" class="crt">Chi sei e che contenuti ti piace creare<textarea id="f8" rows="1"></textarea></label>
+      <label for="f9" class="crt">I tuoi profili social<input id="f9"></label>
       <button class="lb hbtn" type="submit" data-echo="#A981F2,#220227,#FFF1E0">Invia</button>
       <p class="ok" id="ok" role="status">Grazie! È una demo: il modulo non invia ancora nulla.</p>
     </form>
@@ -598,14 +613,15 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   document.addEventListener('click', e => { if (menu.classList.contains('open') && !e.target.closest('.menu, .nav, .panel')) { e.preventDefault(); e.stopPropagation(); toggleMenu(false); } }, true);
   menuBtn.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
   const panel = $('#panel');
-  const openPanel = creator => { $('#panelLab').textContent = creator ? 'Per i creator' : 'Contatti';
-    $('#panelTitle').textContent = creator ? 'Racconta il posto in cui vivi.' : 'Parliamo del tuo progetto.';
-    $('#panelText').textContent = creator ? 'Lasciaci i tuoi dati: ti mandiamo una mail con il secondo passo.' : 'Dicci dove vuoi arrivare: troviamo i creator giusti, lì.';
-    $$('.biz', panel).forEach(l => l.style.display = creator ? 'none' : ''); panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); setTimeout(() => $('#f1').focus(), 500); };
+  const openPanel = creator => { $('#panelLab').textContent = creator ? 'Per i creator' : 'Per la tua attività';
+    $('#panelTitle').textContent = creator ? 'Parlaci di te e dei tuoi contenuti' : 'Conosciamoci meglio';
+    $('#panelText').textContent = creator ? 'Raccontaci chi sei, che contenuti ti piace creare e ti ricontatteremo per entrare nel Creator Club di Laaaud.' : 'Parlaci della tua azienda, di cosa vuoi raccontare e a chi vuoi arrivare. Insieme troviamo la soluzione migliore per il tuo business.';
+    $$('.biz', panel).forEach(l => l.style.display = creator ? 'none' : ''); $$('.crt', panel).forEach(l => l.style.display = creator ? 'grid' : 'none'); panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); setTimeout(() => $('#f1').focus(), 500); };
   $$('[data-open-panel]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); toggleMenu(false); openPanel(b.hasAttribute('data-creator')); }));
   $$('[data-close]', panel).forEach(b => b.addEventListener('click', () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); }));
   addEventListener('keydown', e => { if (e.key === 'Escape') { panel.classList.remove('open'); toggleMenu(false); } });
   $('#form').addEventListener('submit', e => { e.preventDefault(); $('#ok').classList.add('show'); });
+  $$('#form textarea').forEach(t => t.addEventListener('input', () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }));
 
   $$('.faq li').forEach(li => { const btn = $('button', li), a = $('.a', li);
     btn.addEventListener('click', () => { const open = !li.classList.contains('on');
@@ -1069,6 +1085,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   const rise = (el, trig, extra = {}) => gsap.fromTo(el, {yPercent: 110}, {yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .08, ...extra, scrollTrigger: {trigger: trig, start: 'top 75%'}});
   rise('.pth h2 .ln > span', '.pth h2');
   gsap.from('.faq', {y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: '.faq', start: 'top 85%'}});
+  gsap.from('.rete .rt, .rete .rcta', {y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: {trigger: '.rete .rt', start: 'top 85%'}});
   gsap.from('.ctas a', {y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: {trigger: '.ctas', start: 'top 85%'}});
   $$('[data-fp]').forEach(el => { const tl = gsap.timeline({scrollTrigger: {trigger: el, start: 'clamp(top bottom)', end: 'clamp(top top)', scrub: true}});
     tl.from($('[data-fp-inner]', el), {yPercent: -25, ease: 'linear'}).from($('[data-fp-dark]', el), {opacity: .5, ease: 'linear'}, '<'); });

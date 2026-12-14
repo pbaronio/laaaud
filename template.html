@@ -72,7 +72,7 @@ body.menu-on .hero .big{margin-top:var(--sy,0px)}
 .hero .big .ec{position:absolute;inset:0;display:block}
 .hero .big .ec2 path{fill:var(--lilla)}
 .hero .big .ec1 path{fill:var(--crema)}
-.hero .lead{position:relative;margin-left:calc(var(--o) + calc(47.22*var(--u)));width:calc(47.92*var(--u));color:rgba(255,255,255,.7);font-size:max(20px,calc(2.71*var(--u)));line-height:1.1;letter-spacing:-.03em;font-weight:500}
+.hero .lead{position:relative;margin-left:calc(var(--o) + calc(47.22*var(--u)));width:calc(50*var(--u));text-wrap:pretty;color:rgba(255,255,255,.7);font-size:max(20px,calc(2.6*var(--u)));line-height:1.1;letter-spacing:-.03em;font-weight:500}
 .hero .lead .ln{display:block;overflow:hidden}
 .hero .lead .ln > span{display:block}
 .hero .acts{display:flex;align-items:center;gap:calc(2.15*var(--u));margin:calc(4.24*var(--u)) 0 0 calc(var(--o) + calc(47.22*var(--u)))}
@@ -139,13 +139,14 @@ body.menu-on .hero .big{margin-top:var(--sy,0px)}
 .more{margin-top:calc(1.2*var(--u));display:inline-flex;align-items:center;height:max(40px,calc(3.58*var(--u)));padding:0 max(14px,calc(1.32*var(--u)));border:1px solid var(--crema);white-space:nowrap}
 .more:not(.eb-on):hover{background:var(--crema);color:var(--prugna)}
 
-.rete{position:relative;z-index:2;color:var(--crema);background:var(--prugna);height:calc(106*var(--u))}
-.rete .nums{position:absolute;left:calc(13*var(--u));top:calc(4.67*var(--u));width:calc(22*var(--u))}
+.rete{--rt:calc(12*var(--u));position:relative;z-index:2;color:var(--crema);background:var(--prugna);height:calc(106*var(--u) + var(--rt))}
+.rete .rt{position:absolute;left:calc(13*var(--u));top:calc(4.67*var(--u));width:calc(62*var(--u));font-size:calc(4.2*var(--u))}
+.rete .nums{position:absolute;left:calc(13*var(--u));top:calc(4.67*var(--u) + var(--rt));width:calc(22*var(--u))}
 .rete .nums > div{height:calc(16.11*var(--u))}
 .rete .nums b{display:block;font-family:var(--display);font-weight:400;font-size:calc(14.58*var(--u));line-height:.8;color:var(--arancio);font-variant-numeric:tabular-nums}
 .rete .nums > div:first-child b{font-size:calc(12.5*var(--u));line-height:.81}
 .rete .nums span{display:block;margin:calc(1.6*var(--u)) 0 0 calc(.28*var(--u))}
-.rete .map{position:absolute;left:calc(26*var(--u));top:calc(4.67*var(--u));width:calc(70.62*var(--u));height:calc(53.12*var(--u))}
+.rete .map{position:absolute;left:calc(26*var(--u));top:calc(4.67*var(--u) + var(--rt));width:calc(70.62*var(--u));height:calc(53.12*var(--u))}
 .rete .mapin{position:absolute;top:0;bottom:0;left:50%;aspect-ratio:610/793;transform:translateX(-50%)}
 .rete .mapin > svg{width:100%;height:100%;overflow:visible}
 .reg{fill:#2E0A35;stroke:#A981F2;stroke-width:1;stroke-linejoin:round;cursor:pointer;outline:none;transition:fill .5s cubic-bezier(.625,.05,0,1),stroke-width .3s}
@@ -168,8 +169,9 @@ body.menu-on .hero .big{margin-top:var(--sy,0px)}
 .rpop__club{display:block;margin-top:max(6px,calc(.5*var(--u)));font-family:var(--display);font-weight:400;font-size:max(30px,calc(3.25*var(--u)));line-height:.8;white-space:nowrap}
 .rpop__club span{display:block}
 .rete .mapin > img{object-fit:contain}
-.faq{position:absolute;left:calc(13*var(--u));top:calc(66*var(--u));width:calc(72*var(--u));display:grid;grid-template-columns:calc(28*var(--u)) 1fr}
+.faq{position:absolute;left:calc(13*var(--u));top:calc(66*var(--u) + var(--rt));width:calc(72*var(--u));display:grid;grid-template-columns:calc(28*var(--u)) 1fr}
 .faq h2{font-size:calc(3.06*var(--u));width:calc(25.3*var(--u))}
+.faq .fs{margin-top:calc(1.4*var(--u));width:calc(22*var(--u));font-size:max(14px,calc(1.04*var(--u)));line-height:1.3;color:rgba(255,241,224,.6)}
 .faq ul{list-style:none;margin-top:calc(1.38*var(--u));border-bottom:1px solid rgba(255,241,224,.3)}
 .faq li{border-top:1px solid rgba(255,241,224,.3)}
 .faq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:calc(2*var(--u));padding:max(12px,calc(1.1*var(--u))) 0;font-size:max(15px,calc(1.25*var(--u)));font-weight:500;text-align:left}
@@ -244,10 +246,12 @@ body.menu-on .hero .big{margin-top:var(--sy,0px)}
 .panel.open{pointer-events:auto}.panel.open .veil{opacity:1}.panel.open .box{transform:none}
 .panel h3{font-size:44px;line-height:1;letter-spacing:-.03em;font-weight:500;margin:4vh 0 2vh}
 .panel p{opacity:.7;margin-bottom:4vh}
-.panel form{display:grid;gap:22px}
+.panel form{display:grid;gap:14px}
 .panel label{display:grid;gap:6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
-.panel input{font:inherit;font-size:20px;letter-spacing:0;text-transform:none;border:0;border-bottom:1.5px solid rgba(34,2,39,.3);background:none;padding:6px 0;color:var(--prugna)}
-.panel input:focus{outline:0;border-bottom-color:var(--arancio)}
+.panel input,.panel textarea{font:inherit;font-size:20px;letter-spacing:0;text-transform:none;border:0;border-bottom:1.5px solid rgba(34,2,39,.3);background:none;padding:6px 0;color:var(--prugna)}
+.panel textarea{resize:none;display:block;width:100%;line-height:1.25;overflow:hidden}
+.panel .crt{display:none}
+.panel input:focus,.panel textarea:focus{outline:0;border-bottom-color:var(--arancio)}
 .panel .close{position:absolute;right:24px;top:24px;font-size:28px}
 .panel .sv-list{list-style:none;margin:1.5vh 0 4vh;border-top:1px solid #DCCFC4}.panel .sv-list li{padding:14px 0;border-bottom:1px solid #DCCFC4;font-weight:500}.panel .sv-price{opacity:1;font-weight:500;margin-bottom:2vh}.panel .sv-price:empty{display:none}
 .panel .ok{display:none;color:var(--arancio);font-weight:500}.panel .ok.show{display:block}
@@ -287,7 +291,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   .citta .row{grid-template-columns:1fr auto;padding:calc(var(--navh) + var(--m)) var(--m) 0}.citta .row span:nth-child(2){display:none}
   .citta .info{margin:5vh var(--m) 0;max-width:none}
   .ag,.srv,.rete{height:auto;padding:calc(var(--navh) + 8vh) var(--m) 10vh;overflow:hidden}
-  .ag h2,.ag .tx2,.ag .row,.srv h2,.srv .sub,.srv .im,.srv .card,.rete .nums,.rete .map,.faq{position:relative;left:auto!important;top:auto!important;right:auto;width:auto!important;height:auto}
+  .ag h2,.ag .tx2,.ag .row,.srv h2,.srv .sub,.srv .im,.srv .card,.rete .rt,.rete .nums,.rete .map,.faq{position:relative;left:auto!important;top:auto!important;right:auto;width:auto!important;height:auto}
   .ag h2{font-size:calc(15*var(--u))}
   .ag .tx2{margin:5vh 0 6vh;font-size:17px}
   .ag .row{margin:0 calc(-1 * var(--m));padding:0 var(--m);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:8px}
@@ -299,7 +303,8 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   .srv .card h3{font-size:calc(9*var(--u))}.srv .card .tx{width:auto;margin-top:2vh}
   .rete .nums > div{height:auto;margin-bottom:4vh}.rete .nums b,.rete .nums > div:first-child b{font-size:calc(40*var(--u))}.rete .nums span{margin-top:1vh}
   .rete .map{aspect-ratio:610/793;margin:6vh 0}
-  .faq{grid-template-columns:1fr;gap:3vh}.faq h2{font-size:calc(9*var(--u));width:auto}.faq .a p{width:auto}
+  .rete .rt{font-size:calc(8.4*var(--u));margin-bottom:6vh}
+  .faq{grid-template-columns:1fr;gap:3vh}.faq h2{font-size:calc(9*var(--u));width:auto}.faq .a p{width:auto}.faq .fs{width:auto;margin-top:1.5vh;font-size:15px}
   .ctas a{height:calc(38*var(--u));padding:0 calc(4*var(--u))}
   .ctas a .t{font-size:calc(12*var(--u));white-space:normal;max-width:calc(68*var(--u));margin-left:0!important;padding-bottom:0}
   .cube{width:calc(14*var(--u));height:calc(14*var(--u))}
@@ -370,8 +375,8 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 <section class="hero" id="hero" data-bg="prugna">
   <h1 class="big" id="bigLogo" aria-label="Laaaud" data-grow><span class="clip"><span class="ec ec2">{{LOGO_LETTERS}}</span><span class="ec ec1">{{LOGO_LETTERS}}</span><span class="ec ec0">{{LOGO_LETTERS}}</span></span></h1>
   <div class="hin" id="heroIn">
-    <p class="lead" id="lead">Realizziamo video per promuovere la tua attività sui social, coinvolgendo creator della tua zona o aiutandoti a raccontarla in prima persona. Dal tuo quartiere a tutta Italia.</p>
-    <div class="acts" id="heroActs"><a href="#ctas" class="lb hbtn" data-open-panel data-echo="#A981F2,#FFF1E0,#220227">Parliamo del tuo progetto</a><a href="creator/" class="lb hlink">Sei un creator? Entra nel club →</a></div>
+    <p class="lead" id="lead">Dai una nuova vetrina alla tua attività, con contenuti che funzionano davvero. Ti aiutiamo a realizzare video per promuoverla sui social: con i migliori creator della tua zona o raccontandola tu stesso.</p>
+    <div class="acts" id="heroActs"><a href="#ctas" class="lb hbtn" data-open-panel data-echo="#A981F2,#FFF1E0,#220227">Raccontaci il tuo progetto</a><a href="creator/" class="lb hlink">Sei un creator? Entra nel club →</a></div>
     <a href="#hero" class="hv" id="heroVid" aria-label="Guarda il video del servizio"><img src="img/n/fiorista.jpg" alt="Una fiorista del posto nella sua bottega"></a>
   </div>
   <div class="veil" id="heroVeil"></div>
@@ -379,15 +384,15 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
 <section class="citta" id="citta" data-bg="crema" aria-label="Creator del posto">
   <div class="row mono"><span>Perché Laaaud</span><span>Meno pubblicità, più persone</span><span class="orig">01</span></div>
-  <p class="info">Le pubblicità sono tutte uguali e le persone fanno sempre più fatica a fidarsi dei brand. Le persone vogliono vedere volti reali, ascoltare esperienze autentiche e conoscere chi c’è dietro un’attività.<br><br>È per questo che i contenuti <span class="ugc" data-ugc><mark tabindex="0" aria-describedby="ugcTip">UGC</mark><span class="ugc__tip" id="ugcTip" role="tooltip"><span class="ugc__shake"><span class="ugc__tilt"><span class="ugc__card"><span class="ugc__h">UGC</span><span class="ugc__t">Contenuti realizzati da persone che raccontano, provano o mostrano un prodotto, un servizio o un’attività in modo naturale, senza sembrare una classica pubblicità.</span><span class="ugc__sheen"></span></span></span></span></span></span> e quelli raccontati direttamente da chi vive l’attività ogni giorno fanno la differenza.</p>
+  <p class="info">Il mondo è pieno di pubblicità: per strada, in TV e soprattutto su Internet. Ma, quando scelgono brand, negozi e ristoranti, le persone preferiscono storie autentiche e persone di cui fidarsi. Non spot spettacolari, ma l’esperienza reale di chi conosce davvero quello che promuove.<br><br>È per questo che i contenuti <span class="ugc" data-ugc><mark tabindex="0" aria-describedby="ugcTip">UGC</mark><span class="ugc__tip" id="ugcTip" role="tooltip"><span class="ugc__shake"><span class="ugc__tilt"><span class="ugc__card"><span class="ugc__h">UGC</span><span class="ugc__t">Contenuti realizzati da persone che raccontano, provano o mostrano un prodotto, un servizio o un’attività in modo naturale, senza sembrare una classica pubblicità.</span><span class="ugc__sheen"></span></span></span></span></span></span> e quelli raccontati da chi vive l’attività ogni giorno fanno la differenza.</p>
   <div class="world" id="world" aria-hidden="true"></div>
   <span class="mono hint" aria-hidden="true">Trascina le città</span>
 </section>
 
 <section class="ag" id="soluzione" data-bg="lilla">
 <div class="stage">
-  <h2 aria-label="La tua attività, raccontata da persone vere."><span class="ln"><span>La tua attivit<span class="ac">a<svg viewBox="0 0 21 12" aria-hidden="true"><path d="M20.8512 7.15L20.3904 11.88L0 4.73L0.460801 0L20.8512 7.15Z"/></svg></span>, raccontata</span></span><span class="ln"><span>da persone vere.</span></span></h2>
-  <p class="tx2">Troviamo i creator UGC più adatti alla tua attività e realizziamo contenuti video per promuoverti sui social. E se preferisci essere tu a raccontare il tuo business, ti aiutiamo a farlo.</p>
+  <h2 aria-label="Persone vere per raccontare la tua attività"><span class="ln"><span>Persone vere per raccontare</span></span><span class="ln"><span>la tua attivit<span class="ac">a<svg viewBox="0 0 21 12" aria-hidden="true"><path d="M20.8512 7.15L20.3904 11.88L0 4.73L0.460801 0L20.8512 7.15Z"/></svg></span></span></span></h2>
+  <p class="tx2">Dai un volto alla tua attività: con i creator migliori o raccontando il tuo business in prima persona. Sempre con un team di professionisti che ti resta vicino in ogni fase.</p>
   <div data-3d-tornado-init="" class="cards-tornado" id="agTornado">
     <div class="cards-tornado__collection">
       <div data-3d-tornado-list="" class="cards-tornado__list">
@@ -408,19 +413,20 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
 <section class="srv" id="servizi" data-bg="prugna" aria-label="Servizi">
 <div class="stage">
-  <h2 aria-label="3 servizi. 0 stress"><span class="ln"><span><span class="n">3</span> servizi. <span class="n">0</span> Stress</span></span></h2>
-  <p class="sub">Tre modi diversi per promuovere la tua attività sui social. Scegli quello più adatto alle tue esigenze, alla realizzazione dei video pensiamo noi.</p>
+  <h2 aria-label="Scegli tu come."><span class="ln"><span>Scegli tu come.</span></span></h2>
+  <p class="sub">Tre modi diversi per promuovere la tua attività sui social. Troviamo insieme quello più adatto ai tuoi obiettivi.</p>
   <figure class="im" style="left:calc(1.8*var(--u));top:calc(32*var(--u));width:calc(33.2*var(--u));height:calc(36.25*var(--u))"><img src="img/n/cr-trattoria.jpg" alt="Un creator in trattoria con lo smartphone"></figure>
-  <article class="card" style="left:calc(1.8*var(--u));top:calc(70.8*var(--u))"><h3 class="st">Un creator direttamente nella tua attività</h3><p class="tx">Troviamo un creator della tua zona che viene da te, conosce la tua attività e gira i video sul posto. Ti consegniamo i contenuti montati e pronti da pubblicare sui social, senza interrompere il tuo lavoro.</p><button class="mono more" data-sv="0" data-echo="#A981F2,#FFF1E0,#220227">scopri di più</button></article>
+  <article class="card" style="left:calc(1.8*var(--u));top:calc(70.8*var(--u))"><h3 class="st">Porta un creator in negozio</h3><p class="tx">Troviamo un creator della tua zona che viene a conoscere la tua attività e gira i video sul posto. Ti consegniamo i contenuti finiti e pronti da pubblicare sui social, senza interrompere il tuo lavoro.</p><button class="mono more" data-sv="0" data-echo="#A981F2,#FFF1E0,#220227">scopri di più</button></article>
   <figure class="im" style="left:calc(36.67*var(--u));top:calc(32*var(--u));width:calc(29.7*var(--u));height:calc(36.25*var(--u))"><img src="img/n/ceramista.jpg" alt="Una ceramista racconta il suo laboratorio"></figure>
-  <article class="card" style="left:calc(36.67*var(--u));top:calc(70.8*var(--u))"><h3 class="st">Racconta la tua attività in prima persona</h3><p class="tx">Vuoi essere tu il volto della tua attività, ma non sai cosa dire o come fare un video? Ti aiutiamo a trovare le idee, scriviamo i testi, ci occupiamo delle riprese, del montaggio e della pubblicazione sui social.</p><button class="mono more" data-sv="1" data-echo="#A981F2,#FFF1E0,#220227">scopri di più</button></article>
+  <article class="card" style="left:calc(36.67*var(--u));top:calc(70.8*var(--u))"><h3 class="st">Diventa il volto della tua attività</h3><p class="tx">Ti aiutiamo a trovare le idee, scrivere i testi, ci occupiamo delle riprese, del montaggio e della pubblicazione sui social. Tu devi solo metterci la faccia.</p><button class="mono more" data-sv="1" data-echo="#A981F2,#FFF1E0,#220227">scopri di più</button></article>
   <figure class="im" style="left:calc(68.54*var(--u));top:calc(32*var(--u));width:calc(29.65*var(--u));height:calc(36.25*var(--u))"><img src="img/n/cr-outdoor.jpg" alt="Una creator prova un prodotto in montagna"></figure>
-  <article class="card" style="left:calc(68.54*var(--u));top:calc(70.8*var(--u))"><h3 class="st">Spedisci i tuoi prodotti ai nostri creator</h3><p class="tx">Ci affidi i tuoi prodotti e noi li spediamo ai creator più adatti in tutta Italia. Li provano e realizzano video, recensioni e tutorial che puoi utilizzare sui social e nelle tue campagne pubblicitarie.</p><button class="mono more" data-sv="2" data-echo="#A981F2,#FFF1E0,#220227">scopri di più</button></article>
+  <article class="card" style="left:calc(68.54*var(--u));top:calc(70.8*var(--u))"><h3 class="st">Invia i prodotti ai creator</h3><p class="tx">Ci affidi i tuoi prodotti e noi li spediamo ai creator più adatti in tutta Italia. Loro li provano e realizzano contenuti che puoi utilizzare sui social.</p><button class="mono more" data-sv="2" data-echo="#A981F2,#FFF1E0,#220227">scopri di più</button></article>
 </div>
 </section>
 
 <section class="rete" id="rete" data-bg="prugna">
 <div class="stage">
+  <h2 class="st rt">Persone della tua zona, per raccontare la tua attività</h2>
   <div class="nums">
     <div><b data-to="200">200</b><span class="mono">comuni</span></div>
     <div><b data-to="20">20</b><span class="mono">regioni</span></div>
@@ -431,7 +437,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
       <div class="rpop" id="rpop" aria-live="polite"><span class="rpop__in"><span class="rpop__top"><span class="rpop__av"></span><span class="rpop__n">+<span data-rp="n">0</span> Creator</span></span><span class="rpop__club"><span>Club</span><span data-rp="club"></span></span></span></div>
   </div></div>
     <div class="faq">
-    <h2 class="st">Domande<br>ricevute spesso.</h2>
+    <div class="fh"><h2 class="st">Abbiamo sempre la risposta pronta</h2><p class="fs">Hai altre domande? Scrivici, siamo pronti a rispondere!</p></div>
     <ul>
       <li class="on"><button aria-expanded="true">Quanto costa un video?<b aria-hidden="true">+</b></button><div class="a"><p>Per le piccole attività c’è un prezzo di partenza chiaro; per i progetti più grandi lo costruiamo su misura.</p></div></li>
       <li><button aria-expanded="false">In quanto tempo arriva?<b aria-hidden="true">+</b></button><div class="a"><p>Dalle riprese alla consegna passano pochi giorni: i tempi esatti li fissiamo insieme, progetto per progetto.</p></div></li>
@@ -461,17 +467,21 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
 <div class="panel" id="panel" aria-hidden="true">
   <div class="veil" data-close></div>
-  <div class="box" role="dialog" aria-modal="true" aria-labelledby="panelTitle">
+  <div class="box" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="panelTitle">
     <button class="close" data-close aria-label="Chiudi">×</button>
-    <span class="mono" id="panelLab">Contatti</span>
-    <h3 id="panelTitle">Parliamo del tuo progetto.</h3>
-    <p id="panelText">Dicci dove vuoi arrivare: troviamo i creator giusti, lì.</p>
+    <span class="mono" id="panelLab">Per la tua attività</span>
+    <h3 id="panelTitle">Conosciamoci meglio</h3>
+    <p id="panelText">Parlaci della tua azienda, di cosa vuoi raccontare e a chi vuoi arrivare. Insieme troviamo la soluzione migliore per il tuo business.</p>
     <form id="form" novalidate>
       <label for="f1">Nome<input id="f1"></label>
       <label for="f2">Cognome<input id="f2"></label>
       <label for="f3" class="biz">Azienda<input id="f3"></label>
       <label for="f4">Email<input id="f4" type="email"></label>
       <label for="f5" class="biz">Sede aziendale<input id="f5"></label>
+      <label for="f6" class="biz">Raccontaci cosa rende speciale la tua attività<textarea id="f6" rows="1"></textarea></label>
+      <label for="f7" class="biz">Raccontaci i tuoi obiettivi<textarea id="f7" rows="1"></textarea></label>
+      <label for="f8" class="crt">Chi sei e che contenuti ti piace creare<textarea id="f8" rows="1"></textarea></label>
+      <label for="f9" class="crt">I tuoi profili social<input id="f9"></label>
       <button class="lb hbtn" type="submit" data-echo="#A981F2,#220227,#FFF1E0">Invia</button>
       <p class="ok" id="ok" role="status">Grazie! È una demo: il modulo non invia ancora nulla.</p>
     </form>
@@ -480,15 +490,15 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 
 <div class="panel" id="svPanel" aria-hidden="true">
   <div class="veil" data-close></div>
-  <div class="box" role="dialog" aria-modal="true" aria-labelledby="svTitle">
+  <div class="box" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="svTitle">
     <button class="close" data-close aria-label="Chiudi">×</button>
-    <span class="mono" id="svLab">Servizio 01</span>
+    <span class="mono" id="svLab">Un volto per la tua attività</span>
     <h3 id="svTitle"></h3>
     <p id="svText"></p>
     <span class="mono">cosa ottieni</span>
     <ul class="sv-list" id="svList"></ul>
     <p class="sv-price" id="svPrice"></p>
-    <a href="#ctas" class="lb hbtn" data-open-panel data-echo="#A981F2,#220227,#FFF1E0">Parliamo del tuo progetto</a>
+    <a href="#ctas" class="lb hbtn" data-open-panel data-echo="#A981F2,#220227,#FFF1E0">Raccontaci il tuo progetto</a>
   </div>
 </div>
 
@@ -554,23 +564,24 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   document.addEventListener('click', e => { if (menu.classList.contains('open') && !e.target.closest('.menu, .nav, .panel')) { e.preventDefault(); e.stopPropagation(); toggleMenu(false); } }, true);
   menuBtn.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
   const panel = $('#panel');
-  const openPanel = creator => { $('#panelLab').textContent = creator ? 'Per i creator' : 'Contatti';
-    $('#panelTitle').textContent = creator ? 'Racconta il posto in cui vivi.' : 'Parliamo del tuo progetto.';
-    $('#panelText').textContent = creator ? 'Lasciaci i tuoi dati: ti mandiamo una mail con il secondo passo.' : 'Dicci dove vuoi arrivare: troviamo i creator giusti, lì.';
-    $$('.biz', panel).forEach(l => l.style.display = creator ? 'none' : ''); panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); setTimeout(() => $('#f1').focus(), 500); };
+  const openPanel = creator => { $('#panelLab').textContent = creator ? 'Per i creator' : 'Per la tua attività';
+    $('#panelTitle').textContent = creator ? 'Parlaci di te e dei tuoi contenuti' : 'Conosciamoci meglio';
+    $('#panelText').textContent = creator ? 'Raccontaci chi sei, che contenuti ti piace creare e ti ricontatteremo per entrare nel Creator Club di Laaaud.' : 'Parlaci della tua azienda, di cosa vuoi raccontare e a chi vuoi arrivare. Insieme troviamo la soluzione migliore per il tuo business.';
+    $$('.biz', panel).forEach(l => l.style.display = creator ? 'none' : ''); $$('.crt', panel).forEach(l => l.style.display = creator ? 'grid' : 'none'); panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); setTimeout(() => $('#f1').focus(), 500); };
   $$('[data-open-panel]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); toggleMenu(false); openPanel(b.hasAttribute('data-creator')); }));
   $$('[data-close]', panel).forEach(b => b.addEventListener('click', () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); }));
   addEventListener('keydown', e => { if (e.key === 'Escape') { panel.classList.remove('open'); toggleMenu(false); } });
   $('#form').addEventListener('submit', e => { e.preventDefault(); $('#ok').classList.add('show'); });
+  $$('#form textarea').forEach(t => t.addEventListener('input', () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }));
 
   const SV = [
-    {t: 'Un creator direttamente nella tua attività', d: 'Troviamo un creator della tua zona che viene da te, conosce la tua attività e gira i video sul posto. Ti consegniamo i contenuti montati e pronti da pubblicare sui social, senza interrompere il tuo lavoro.', l: ['Creator scelto nella tua zona', 'Riprese sul posto', 'Video montati e pronti da pubblicare'], p: ''},
-    {t: 'Racconta la tua attività in prima persona', d: 'Vuoi essere tu il volto della tua attività, ma non sai cosa dire o come fare un video? Ti aiutiamo a trovare le idee, scriviamo i testi, ci occupiamo delle riprese, del montaggio e della pubblicazione sui social.', l: ['Idee e testi su misura', 'Riprese e montaggio', 'Pubblicazione sui social'], p: ''},
-    {t: 'Spedisci i tuoi prodotti ai nostri creator', d: 'Ci affidi i tuoi prodotti e noi li spediamo ai creator più adatti in tutta Italia. Li provano e realizzano video, recensioni e tutorial che puoi utilizzare sui social e nelle tue campagne pubblicitarie.', l: ['Creator scelti per zona', 'Spedizione dei prodotti', 'Video, recensioni e tutorial'], p: ''}];
+    {e: 'Un volto per la tua attività', t: 'Il creator giusto per raccontare il tuo business', d: 'Scegliamo insieme i creator della tua zona che vengono a conoscere la tua attività e a girare i video sul posto. Ti consegniamo i contenuti montati e pronti da pubblicare sui social.', l: ['Contenuti realizzati da creator della tua zona', 'Video montati e pronti da pubblicare', 'Più visibilità per la tua attività'], p: ''},
+    {e: 'Mettici la faccia', t: 'Diventa il volto della tua attività. Raccontala come nessun altro può fare', d: 'Tu ci metti la faccia, la conoscenza e l’esperienza. Noi ti aiutiamo a trovare le idee, creare i format, scriviamo i testi, ci occupiamo delle riprese, del montaggio e della pubblicazione sui social.', l: ['Video professionali, dall’idea al montaggio', 'Pubblicazione dei contenuti sui tuoi social', 'Rendi più riconoscibile la tua attività e le sue unicità'], p: ''},
+    {e: 'Racconta i prodotti', t: 'Fai conoscere quello che vendi', d: 'I creator ricevono i prodotti che vuoi raccontare, li provano, li usano e creano contenuti come recensioni, test e tutorial. Ti inviamo i video finiti che puoi usare sui tuoi social, sul tuo sito o nelle campagne pubblicitarie.', l: ['Contenuti che parlano ai tuoi potenziali clienti', 'Video professionali per social e sito web', 'Più riconoscibilità per i tuoi prodotti'], p: ''}];
   const svPanel = $('#svPanel');
   const closeSv = () => { svPanel.classList.remove('open'); svPanel.setAttribute('aria-hidden', 'true'); };
   $$('[data-sv]').forEach(b => b.addEventListener('click', () => { const k = +b.dataset.sv, v = SV[k];
-    $('#svLab').textContent = 'Servizio 0' + (k + 1); $('#svTitle').textContent = v.t; $('#svText').textContent = v.d;
+    $('#svLab').textContent = v.e; $('#svTitle').textContent = v.t; $('#svText').textContent = v.d;
     $('#svList').innerHTML = v.l.map(x => `<li>${x}</li>`).join(''); $('#svPrice').textContent = v.p;
     svPanel.classList.add('open'); svPanel.setAttribute('aria-hidden', 'false'); }));
   $$('[data-close]', svPanel).forEach(b => b.addEventListener('click', closeSv));
@@ -1058,7 +1069,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   const rise = (el, trig, extra = {}) => gsap.fromTo(el, {yPercent: 110}, {yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: .08, ...extra, scrollTrigger: {trigger: trig, start: 'top 75%'}});
   rise('.ag h2 .ln > span', '.ag h2');
   rise('.srv h2 .ln > span', '.srv h2');
-  $$('.ag .tx2, .srv .sub, .srv .card, .faq').forEach(el => gsap.from(el, {y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: el, start: 'top 85%'}}));
+  $$('.ag .tx2, .srv .sub, .srv .card, .rete .rt, .faq').forEach(el => gsap.from(el, {y: 50, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: {trigger: el, start: 'top 85%'}}));
 
     gsap.from('.ctas a', {y: 60, opacity: 0, duration: 1.2, stagger: .1, ease: 'expo.out', scrollTrigger: {trigger: '.ctas', start: 'top 85%'}});
   $$('[data-fp]').forEach(el => { const tl = gsap.timeline({scrollTrigger: {trigger: el, start: 'clamp(top bottom)', end: 'clamp(top top)', scrub: true}});
