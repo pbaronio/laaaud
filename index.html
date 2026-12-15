@@ -49,6 +49,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .menu{--mh:79.5vh;position:fixed;left:0;right:0;top:0;height:100vh;z-index:0;background:var(--crema);color:var(--prugna);display:grid;grid-template-columns:1fr 1fr;column-gap:calc(1*var(--u));padding:calc(var(--mh)*.117) calc(var(--o) + 11.88*var(--u)) calc(100vh - var(--mh) + var(--mh)*.054);visibility:hidden;pointer-events:none}
 .menu.open{pointer-events:auto}
 .nav .menu-btn,.menu{display:none!important}
+p,.tx2,.sub{text-wrap:pretty}
+.ag .tx2,.srv .sub,.faq .fs{text-wrap:balance}
 .mc{position:relative;display:block;overflow:hidden;padding:calc(2.37*var(--u)) calc(1.3*var(--u)) 0;font-family:"ABC Areal",var(--display);font-weight:700;letter-spacing:-.05em;line-height:.94}
 .mc--biz{background:var(--prugna);color:var(--lilla)}
 .mc--cr{background:var(--lilla);color:var(--prugna)}
@@ -133,6 +135,7 @@ body.menu-on .hero .big{margin-top:var(--sy,0px)}
 .srv h2 .n{color:var(--arancio);display:inline-block;position:relative;isolation:isolate}
 .srv .im{position:absolute;overflow:hidden}
 .srv .im img{will-change:transform;height:112%;margin-top:-6%}
+.srv .im .ec,.srv .im .ph{position:absolute;inset:0;display:block}.srv .im .ec2{background:var(--lilla)}.srv .im .ec1{background:var(--crema)}
 .srv .card{position:absolute;display:flex;flex-direction:column;align-items:flex-start;width:calc(25.3*var(--u))}
 .srv .sub{position:absolute;left:calc(31.67*var(--u));top:calc(20.07*var(--u));width:calc(36.74*var(--u));text-align:center;font-size:max(16px,calc(1.53*var(--u)));line-height:1.1;letter-spacing:-.03em;font-weight:500}
 .srv .card h3{font-size:clamp(26px,calc(2.78*var(--u)),46px)}
@@ -141,7 +144,7 @@ body.menu-on .hero .big{margin-top:var(--sy,0px)}
 .more:not(.eb-on):hover{background:var(--crema);color:var(--prugna)}
 
 .rete{--rt:calc(12*var(--u));position:relative;z-index:2;color:var(--crema);background:var(--prugna);height:calc(106*var(--u) + var(--rt))}
-.rete .rt{position:absolute;left:calc(13*var(--u));top:calc(4.67*var(--u));width:calc(62*var(--u));font-size:calc(4.2*var(--u))}
+.rete .rt{position:absolute;left:calc(50% - 31*var(--u));top:calc(4.67*var(--u));width:calc(62*var(--u));font-size:calc(4.2*var(--u));text-align:center;text-wrap:balance}
 .rete .nums{position:absolute;left:calc(13*var(--u));top:calc(4.67*var(--u) + var(--rt));width:calc(22*var(--u))}
 .rete .nums > div{height:calc(16.11*var(--u))}
 .rete .nums b{display:block;font-family:var(--display);font-weight:400;font-size:calc(14.58*var(--u));line-height:.8;color:var(--arancio);font-variant-numeric:tabular-nums}
@@ -170,7 +173,9 @@ body.menu-on .hero .big{margin-top:var(--sy,0px)}
 .rpop__club{display:block;margin-top:max(6px,calc(.5*var(--u)));font-family:var(--display);font-weight:400;font-size:max(30px,calc(3.25*var(--u)));line-height:.8;white-space:nowrap}
 .rpop__club span{display:block}
 .rete .mapin > img{object-fit:contain}
-.faq{position:absolute;left:calc(13*var(--u));top:calc(66*var(--u) + var(--rt));width:calc(72*var(--u));display:grid;grid-template-columns:calc(28*var(--u)) 1fr}
+.faq{position:absolute;left:calc(13*var(--u));top:calc(66*var(--u) + var(--rt));width:calc(72*var(--u));display:grid;grid-template-columns:calc(34*var(--u)) 1fr}
+.faq .flink{display:inline-block;margin-top:calc(1.6*var(--u));font-size:max(15px,calc(1.2*var(--u)));font-weight:500;color:var(--crema);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;transition:color .3s}
+.faq .flink:hover{color:var(--arancio)}
 .faq h2{font-size:calc(3.06*var(--u));width:calc(25.3*var(--u))}
 .faq .fs{margin-top:calc(1.4*var(--u));width:calc(22*var(--u));font-size:max(14px,calc(1.04*var(--u)));line-height:1.3;color:rgba(255,241,224,.6)}
 .faq ul{list-style:none;margin-top:calc(1.38*var(--u));border-bottom:1px solid rgba(255,241,224,.3)}
@@ -243,17 +248,24 @@ body.menu-on .hero .big{margin-top:var(--sy,0px)}
 
 .panel{position:fixed;inset:0;z-index:150;display:flex;justify-content:flex-end;pointer-events:none}
 .panel .veil{position:absolute;inset:0;background:rgba(34,2,39,.6);opacity:0;transition:opacity .5s}
-.panel .box{position:relative;width:min(560px,100%);height:100%;background:var(--crema);padding:6vh 40px;overflow:auto;transform:translateX(100%);transition:transform .7s cubic-bezier(.625,.05,0,1)}
-.panel.open{pointer-events:auto}.panel.open .veil{opacity:1}.panel.open .box{transform:none}
-.panel h3{font-size:44px;line-height:1;letter-spacing:-.03em;font-weight:500;margin:4vh 0 2vh}
+.panel .box{position:relative;width:min(560px,100%);height:100%;background:var(--crema);padding:28px 40px 6vh;overflow:auto;transform:translateX(100%)}
+.panel.open{pointer-events:auto}
+.panel .veil{background:none}
+.panel h3{font-size:52px;line-height:.98;letter-spacing:-.045em;font-weight:600;margin:7vh 0 2.5vh;text-wrap:balance}
 .panel p{opacity:.7;margin-bottom:4vh}
 .panel form{display:grid;gap:14px}
-.panel label{display:grid;gap:6px;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.panel label{display:grid;gap:4px;font-size:15px;font-weight:500;color:rgba(34,2,39,.6)}
 .panel input,.panel textarea{font:inherit;font-size:20px;letter-spacing:0;text-transform:none;border:0;border-bottom:1.5px solid rgba(34,2,39,.3);background:none;padding:6px 0;color:var(--prugna)}
 .panel textarea{resize:none;display:block;width:100%;line-height:1.25;overflow:hidden}
 .panel .crt{display:none}
 .panel input:focus,.panel textarea:focus{outline:0;border-bottom-color:var(--arancio)}
-.panel .close{position:absolute;right:24px;top:24px;font-size:28px}
+.panel .pbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:16px;border-bottom:1px solid rgba(34,2,39,.15);font-size:15px;font-weight:500}
+.panel .close{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;cursor:pointer}
+.panel .close i{font-style:normal;font-size:26px;line-height:.8;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.panel .close:hover i{transform:rotate(90deg)}
+.panel .sv-list li{display:flex;align-items:baseline;gap:14px}
+.panel .sv-list li::before{content:"";flex:none;width:9px;height:9px;background:var(--arancio);transform:translateY(-1px)}
+@media (max-width:860px){.panel .box{padding:20px 20px 5vh}.panel h3{font-size:40px;margin-top:5vh}}
 .panel .sv-list{list-style:none;margin:1.5vh 0 4vh;border-top:1px solid #DCCFC4}.panel .sv-list li{padding:14px 0;border-bottom:1px solid #DCCFC4;font-weight:500}.panel .sv-price{opacity:1;font-weight:500;margin-bottom:2vh}.panel .sv-price:empty{display:none}
 .panel .ok{display:none;color:var(--arancio);font-weight:500}.panel .ok.show{display:block}
 
@@ -531,7 +543,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
       <div class="rpop" id="rpop" aria-live="polite"><span class="rpop__in"><span class="rpop__top"><span class="rpop__av"></span><span class="rpop__n">+<span data-rp="n">0</span> Creator</span></span><span class="rpop__club"><span>Club</span><span data-rp="club"></span></span></span></div>
   </div></div>
     <div class="faq">
-    <div class="fh"><h2 class="st">Abbiamo sempre la risposta pronta</h2><p class="fs">Hai altre domande? Scrivici, siamo pronti a rispondere!</p></div>
+    <div class="fh"><h2 class="st">Abbiamo sempre la risposta pronta</h2><p class="fs">Hai altre domande? Scrivici, siamo pronti a rispondere!</p><a href="#ctas" class="flink" data-open-panel>Scrivici un messaggio</a></div>
     <ul>
       <li class="on"><button aria-expanded="true">Quanto costa un video?<b aria-hidden="true">+</b></button><div class="a"><p>Per le piccole attività c’è un prezzo di partenza chiaro; per i progetti più grandi lo costruiamo su misura.</p></div></li>
       <li><button aria-expanded="false">In quanto tempo arriva?<b aria-hidden="true">+</b></button><div class="a"><p>Dalle riprese alla consegna passano pochi giorni: i tempi esatti li fissiamo insieme, progetto per progetto.</p></div></li>
@@ -562,8 +574,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 <div class="panel" id="panel" aria-hidden="true">
   <div class="veil" data-close></div>
   <div class="box" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="panelTitle">
-    <button class="close" data-close aria-label="Chiudi">×</button>
-    <span class="mono" id="panelLab">Per la tua attività</span>
+    <div class="pbar"><span id="panelLab">Per la tua attività</span><button class="close" data-close aria-label="Chiudi">Chiudi<i aria-hidden="true">×</i></button></div>
     <h3 id="panelTitle">Conosciamoci meglio</h3>
     <p id="panelText">Parlaci della tua azienda, di cosa vuoi raccontare e a chi vuoi arrivare. Insieme troviamo la soluzione migliore per il tuo business.</p>
     <form id="form" novalidate>
@@ -585,11 +596,9 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 <div class="panel" id="svPanel" aria-hidden="true">
   <div class="veil" data-close></div>
   <div class="box" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="svTitle">
-    <button class="close" data-close aria-label="Chiudi">×</button>
-    <span class="mono" id="svLab">Un volto per la tua attività</span>
+    <div class="pbar"><span id="svLab">Un volto per la tua attività</span><button class="close" data-close aria-label="Chiudi">Chiudi<i aria-hidden="true">×</i></button></div>
     <h3 id="svTitle"></h3>
     <p id="svText"></p>
-    <span class="mono">cosa ottieni</span>
     <ul class="sv-list" id="svList"></ul>
     <p class="sv-price" id="svPrice"></p>
     <a href="#ctas" class="lb hbtn" data-open-panel data-echo="#A981F2,#220227,#FFF1E0">Raccontaci il tuo progetto</a>
@@ -657,14 +666,37 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     else { gsap.set(page, {y: open ? Y : 0, scale: open ? S : 1}); done(); } };
   document.addEventListener('click', e => { if (menu.classList.contains('open') && !e.target.closest('.menu, .nav, .panel')) { e.preventDefault(); e.stopPropagation(); toggleMenu(false); } }, true);
   menuBtn.addEventListener('click', () => toggleMenu(!menu.classList.contains('open')));
+  const pFx = (() => { const root = document.documentElement; let pushed = false;
+    const bz = (x1, y1, x2, y2) => p => { if (p <= 0) return 0; if (p >= 1) return 1; let lo = 0, hi = 1, d; for (let i = 0; i < 24; i++) { d = (lo + hi) / 2; (3*(1-d)*(1-d)*d*x1 + 3*(1-d)*d*d*x2 + d*d*d < p) ? lo = d : hi = d; } d = (lo + hi) / 2; return 3*(1-d)*(1-d)*d*y1 + 3*(1-d)*d*d*y2 + d*d*d; }, EZ = bz(.7, .6, 0, 1);
+    const pg = () => [$('main'), $('.footer-wrap')].filter(Boolean);
+    const unpush = () => { pushed = false; gsap.set(pg(), {clearProps: 'transform,transformOrigin,clipPath,backgroundColor'}); document.body.classList.remove('menu-on'); root.style.overflow = ''; if (window.__lenis) window.__lenis.start(); };
+    return (p, open, keep) => { if (!p || open === p.classList.contains('open')) return;
+      const box = $('.box', p), kids = [...box.children], anim = G && !reduce;
+      if (p.__tl) p.__tl.kill(); p.setAttribute('aria-hidden', String(!open));
+      if (open) { p.classList.add('open');
+        if (!anim) { gsap.set(box, {x: 0, xPercent: 0}); return; }
+        const tl = p.__tl = gsap.timeline();
+        if (!pushed) { pushed = true; if (window.__lenis) window.__lenis.stop();
+          const sy = scrollY, vh = innerHeight, W = innerWidth, S = W > 860 ? Math.max(.5, (W - box.offsetWidth) / W) : .9, bgc = getComputedStyle(document.body).backgroundColor;
+          root.style.setProperty('--sy', sy + 'px'); document.body.classList.add('menu-on'); root.style.overflow = 'hidden';
+          pg().forEach(el => { const top = el.getBoundingClientRect().top + sy, h = el.offsetHeight, cl = Math.min(Math.max(sy - top, 0), h), cb = Math.min(Math.max(top + h - (sy + vh), 0), h);
+            gsap.set(el, {backgroundColor: bgc, transformOrigin: '0px ' + (sy + vh / 2 - top) + 'px', clipPath: 'inset(' + cl + 'px 0px ' + cb + 'px 0px)'}); });
+          tl.to(pg(), {scale: S, duration: 1, ease: EZ}, 0); }
+        tl.fromTo(box, {x: 0, xPercent: 100}, {x: 0, xPercent: 0, duration: 1, ease: EZ}, 0)
+          .fromTo(kids, {y: 60, opacity: 0}, {y: 0, opacity: 1, duration: 1, stagger: .07, ease: EZ, clearProps: 'transform,opacity'}, .3); }
+      else { const fin = () => { p.classList.remove('open'); if (!keep && pushed && !$('.panel.open:not([aria-hidden="true"])')) unpush(); };
+        if (!anim) { gsap.set(box, {x: 0, xPercent: 100}); fin(); return; }
+        const tl = p.__tl = gsap.timeline({onComplete: fin}); tl.to(box, {x: 0, xPercent: 100, duration: .8, ease: EZ}, 0);
+        if (!keep && pushed) tl.to(pg(), {scale: 1, duration: .8, ease: EZ}, 0); } };
+  })();
   const panel = $('#panel');
   const openPanel = creator => { $('#panelLab').textContent = creator ? 'Per i creator' : 'Per la tua attività';
     $('#panelTitle').textContent = creator ? 'Parlaci di te e dei tuoi contenuti' : 'Conosciamoci meglio';
     $('#panelText').textContent = creator ? 'Raccontaci chi sei, che contenuti ti piace creare e ti ricontatteremo per entrare nel Creator Club di Laaaud.' : 'Parlaci della tua azienda, di cosa vuoi raccontare e a chi vuoi arrivare. Insieme troviamo la soluzione migliore per il tuo business.';
-    $$('.biz', panel).forEach(l => l.style.display = creator ? 'none' : ''); $$('.crt', panel).forEach(l => l.style.display = creator ? 'grid' : 'none'); panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false'); setTimeout(() => $('#f1').focus(), 500); };
+    $$('.biz', panel).forEach(l => l.style.display = creator ? 'none' : ''); $$('.crt', panel).forEach(l => l.style.display = creator ? 'grid' : 'none'); pFx(panel, true); setTimeout(() => $('#f1').focus({preventScroll: true}), 1000); };
   $$('[data-open-panel]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); toggleMenu(false); openPanel(b.hasAttribute('data-creator')); }));
-  $$('[data-close]', panel).forEach(b => b.addEventListener('click', () => { panel.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); }));
-  addEventListener('keydown', e => { if (e.key === 'Escape') { panel.classList.remove('open'); toggleMenu(false); } });
+  $$('[data-close]', panel).forEach(b => b.addEventListener('click', () => pFx(panel, false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape') { pFx(panel, false); toggleMenu(false); } });
   $('#form').addEventListener('submit', e => { e.preventDefault(); $('#ok').classList.add('show'); });
   $$('#form textarea').forEach(t => t.addEventListener('input', () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }));
 
@@ -673,13 +705,13 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     {e: 'Mettici la faccia', t: 'Diventa il volto della tua attività. Raccontala come nessun altro può fare', d: 'Tu ci metti la faccia, la conoscenza e l’esperienza. Noi ti aiutiamo a trovare le idee, creare i format, scriviamo i testi, ci occupiamo delle riprese, del montaggio e della pubblicazione sui social.', l: ['Video professionali, dall’idea al montaggio', 'Pubblicazione dei contenuti sui tuoi social', 'Rendi più riconoscibile la tua attività e le sue unicità'], p: ''},
     {e: 'Racconta i prodotti', t: 'Fai conoscere quello che vendi', d: 'I creator ricevono i prodotti che vuoi raccontare, li provano, li usano e creano contenuti come recensioni, test e tutorial. Ti inviamo i video finiti che puoi usare sui tuoi social, sul tuo sito o nelle campagne pubblicitarie.', l: ['Contenuti che parlano ai tuoi potenziali clienti', 'Video professionali per social e sito web', 'Più riconoscibilità per i tuoi prodotti'], p: ''}];
   const svPanel = $('#svPanel');
-  const closeSv = () => { svPanel.classList.remove('open'); svPanel.setAttribute('aria-hidden', 'true'); };
+  const closeSv = keep => pFx(svPanel, false, keep === true);
   $$('[data-sv]').forEach(b => b.addEventListener('click', () => { const k = +b.dataset.sv, v = SV[k];
     $('#svLab').textContent = v.e; $('#svTitle').textContent = v.t; $('#svText').textContent = v.d;
     $('#svList').innerHTML = v.l.map(x => `<li>${x}</li>`).join(''); $('#svPrice').textContent = v.p;
-    svPanel.classList.add('open'); svPanel.setAttribute('aria-hidden', 'false'); }));
-  $$('[data-close]', svPanel).forEach(b => b.addEventListener('click', closeSv));
-  $$('[data-open-panel]', svPanel).forEach(b => b.addEventListener('click', closeSv));
+    pFx(svPanel, true); }));
+  $$('[data-close]', svPanel).forEach(b => b.addEventListener('click', () => closeSv()));
+  $$('[data-open-panel]', svPanel).forEach(b => b.addEventListener('click', () => closeSv(true)));
   addEventListener('keydown', e => { if (e.key === 'Escape') closeSv(); });
   $('#heroVid').addEventListener('click', e => e.preventDefault());
   $$('.faq li').forEach(li => { const btn = $('button', li), a = $('.a', li);
@@ -1098,6 +1130,10 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     let lw = innerWidth; addEventListener('resize', () => { if (shown && Math.abs(innerWidth - lw) > 0) { lw = innerWidth; place(cur, true); } });
   }
+  if (G && !reduce) $$('.srv .im').forEach((f, k) => { const img = $('img', f), ph = document.createElement('span'); ph.className = 'ph'; f.insertBefore(ph, img); ph.appendChild(img);
+    ['ec2', 'ec1'].forEach(c => { const s = document.createElement('span'); s.className = 'ec ' + c; f.insertBefore(s, ph); });
+    const L = [...f.querySelectorAll('.ec'), ph]; gsap.set(L, {yPercent: 110});
+    gsap.timeline({scrollTrigger: {trigger: f, start: 'top 85%', once: true}}).to(L, {yPercent: 0, duration: 1.2, stagger: .08, ease: 'expo.out'}, (k % 3) * .12); });
   initEcho(); initUgc(); initMap(); $$('.srv .im').forEach(f => tilt3d(f, f, {x: 6, y: 5, p: 1200})); if (G) init3DCardsTornado();
   if (G && typeof ScrambleTextPlugin !== 'undefined') { gsap.registerPlugin(ScrambleTextPlugin); initTip(); }
   if (G && matchMedia('(hover: hover)').matches) initDot();
