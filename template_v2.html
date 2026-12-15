@@ -164,16 +164,18 @@ body.menu-on .hero .big{margin-top:var(--sy,0px)}
 .fl path:last-child{fill:var(--arancio);transition:fill .4s}
 .fg.on .fl path:first-child{stroke:var(--prugna)}
 .fg.on .fl path:last-child{fill:var(--prugna)}
-.rpop{position:absolute;left:0;top:0;z-index:5;width:max(190px,calc(14.4*var(--u)));transform:translate(-50%,-100%);visibility:hidden;pointer-events:none}
+.rpop{position:absolute;left:0;top:0;z-index:5;width:max(220px,calc(16.6*var(--u)));transform:translate(-50%,-100%);visibility:hidden;pointer-events:none}
 .rpop.below{transform:translate(-50%,0)}
 .rpop__in{position:relative;display:block;background:var(--lilla);color:var(--prugna);padding:max(9px,calc(.76*var(--u)));opacity:0}
 .rpop__top{display:flex;align-items:center;gap:max(8px,calc(.5*var(--u)))}
 .rpop__av{display:flex}
-.rpop__av img{width:max(22px,calc(1.46*var(--u)));height:max(22px,calc(1.46*var(--u)));border-radius:50%;margin-left:max(-6px,calc(-.4*var(--u)));object-fit:cover}
+.rpop__av img{width:max(34px,calc(2.36*var(--u)));height:max(34px,calc(2.36*var(--u)));border-radius:50%;margin-left:max(-10px,calc(-.7*var(--u)));object-fit:cover;outline:2px solid var(--lilla)}
 .rpop__av img:first-child{margin-left:0}
-.rpop__n{font-size:max(11px,calc(.69*var(--u)));line-height:1.1;font-weight:400}
+.rpop__n{font-size:max(13px,calc(.9*var(--u)));line-height:1.1;font-weight:400}
 .rpop__club{display:block;margin-top:max(6px,calc(.5*var(--u)));font-family:var(--display);font-weight:400;font-size:max(30px,calc(3.25*var(--u)));line-height:.8;white-space:nowrap}
 .rpop__club span{display:block}
+.rpop__cta{position:relative;z-index:4;display:inline-flex;align-items:center;gap:.5em;margin-top:max(12px,calc(1*var(--u)));padding:max(9px,calc(.7*var(--u))) max(12px,calc(.95*var(--u)));background:var(--prugna);color:var(--crema);font-size:max(11px,calc(.76*var(--u)));font-weight:600;letter-spacing:.03em;text-transform:uppercase;transition:background .3s,color .3s}
+.rpop__cta:hover{background:var(--arancio);color:var(--prugna)}
 .rete .mapin > img{object-fit:contain}
 .faq{position:absolute;left:calc(13*var(--u));top:calc(66*var(--u) + var(--rt));width:calc(72*var(--u));display:grid;grid-template-columns:calc(34*var(--u)) 1fr}
 .faq .flink{display:inline-block;margin-top:calc(1.6*var(--u));font-size:max(15px,calc(1.2*var(--u)));font-weight:500;color:var(--crema);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em;transition:color .3s}
@@ -426,7 +428,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   </div>
   <div class="map"><div class="mapin" id="map">
       {{ITALY_SVG}}
-      <div class="rpop" id="rpop" aria-live="polite"><span class="rpop__in"><span class="rpop__top"><span class="rpop__av"></span><span class="rpop__n">+<span data-rp="n">0</span> Creator</span></span><span class="rpop__club"><span>Club</span><span data-rp="club"></span></span></span></div>
+      <div class="rpop" id="rpop" aria-live="polite"><span class="rpop__in"><span class="rpop__top"><span class="rpop__av"></span><span class="rpop__n">+<span data-rp="n">0</span> Creator</span></span><span class="rpop__club"><span>Club</span><span data-rp="club"></span></span><a href="#ctas" class="rpop__cta" data-open-panel>Trova i tuoi creator →</a></span></div>
   </div></div>
     <div class="faq">
     <div class="fh"><h2 class="st">Abbiamo sempre la risposta pronta</h2><p class="fs">Hai altre domande? Scrivici, siamo pronti a rispondere!</p><a href="#ctas" class="flink" data-open-panel>Scrivici un messaggio</a></div>
