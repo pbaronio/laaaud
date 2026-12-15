@@ -39,6 +39,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ld__stack{position:relative;z-index:1;display:grid;width:16em;transform-style:preserve-3d;opacity:0}
 .ld__logo{grid-column:1;grid-row:1}
 .ld__logo svg{width:100%;height:auto}
+.ld__logo path{stroke:var(--prugna);stroke-width:22;stroke-linejoin:round;paint-order:stroke fill}
+.ld__logo:nth-child(2) path{fill:var(--crema)}.ld__logo:nth-child(3) path{fill:var(--lilla)}.ld__logo:nth-child(4) path{fill:var(--arancio)}.ld__logo:nth-child(5) path{fill:var(--crema)}.ld__logo:nth-child(6) path{fill:var(--lilla)}
 .ld__track{position:absolute;bottom:3.5em;left:0;right:0;z-index:1;width:8em;height:.25em;margin:0 auto;overflow:hidden;border-radius:100em;background:rgba(255,241,224,.15)}
 .ld__bar{position:absolute;inset:0;background:var(--crema);transform-origin:0% 50%;transform:scaleX(0)}
 
@@ -594,7 +596,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
     if (reduce) tl.addLabel('impact', '+=0.4').to(root, {autoAlpha: 0, duration: .4}, 'impact');
     else tl.addLabel('tilt', '-=0.1')
       .to(stack, {rotationY: -40, rotationX: 20, xPercent: -15, duration: .6, ease: 'power4.out'}, 'tilt')
-      .to(dups, {z: i => -(i + 1) * 2.5 * em, opacity: i => Math.pow(.5, i + 1), duration: .55, ease: 'power4.out', stagger: {each: .05, ease: 'power1.out'}}, 'tilt+=0.1')
+      .to(dups, {z: i => -(i + 1) * 2.5 * em, opacity: 1, duration: .55, ease: 'power4.out', stagger: {each: .05, ease: 'power1.out'}}, 'tilt+=0.1')
       .addLabel('smash', '+=0.4')
       .to(stack, {rotationY: 0, rotationX: 0, xPercent: 0, ease: 'power4.in'}, 'smash').to(dups, {z: 0, ease: 'power4.in'}, 'smash')
       .addLabel('impact').set(dups, {opacity: 0}, 'impact')
