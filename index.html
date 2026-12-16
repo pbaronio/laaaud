@@ -545,7 +545,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
 	/>
 </g></svg>
 
-      <div class="rpop" id="rpop" aria-live="polite"><span class="rpop__in"><span class="rpop__top"><span class="rpop__av"></span><span class="rpop__n">+<span data-rp="n">0</span> Creator</span></span><span class="rpop__club"><span>Club</span><span data-rp="club"></span></span><a href="#ctas" class="rpop__cta" data-open-panel>Trova i creator della tua zona →</a></span></div>
+      <div class="rpop" id="rpop" aria-live="polite"><span class="rpop__in"><span class="rpop__top"><span class="rpop__av"></span><span class="rpop__n">+<span data-rp="n">0</span> Creator</span></span><span class="rpop__club"><span>Claaab</span><span data-rp="club"></span></span><a href="#ctas" class="rpop__cta" data-open-panel>Trova i creator della tua zona →</a></span></div>
   </div></div>
     <div class="faq">
     <div class="fh"><h2 class="st">Abbiamo sempre la risposta pronta</h2><p class="fs">Hai altre domande? Scrivici, siamo pronti a rispondere!</p><a href="#ctas" class="flink" data-open-panel>Scrivici un messaggio</a></div>
@@ -698,7 +698,7 @@ body:has([data-tip-state="active"]) .dot,body:has([data-tip-state="active-edge"]
   const panel = $('#panel');
   const openPanel = creator => { $('#panelLab').textContent = creator ? 'Per i creator' : 'Per la tua attività';
     $('#panelTitle').textContent = creator ? 'Entra nel claaab' : 'Alzaaa il volume';
-    $('#panelText').textContent = creator ? 'Raccontaci chi sei e che contenuti ti piace creare. Ti contatteremo per entrare nel Creator Club di Laaaud.' : 'Parlaci della tua azienda, di cosa vuoi raccontare e a chi vuoi arrivare. Insieme troviamo la soluzione migliore per il tuo business.';
+    $('#panelText').textContent = creator ? 'Raccontaci chi sei e che contenuti ti piace creare. Ti contatteremo per entrare nel Creator Claaab di Laaaud.' : 'Parlaci della tua azienda, di cosa vuoi raccontare e a chi vuoi arrivare. Insieme troviamo la soluzione migliore per il tuo business.';
     $$('.biz', panel).forEach(l => l.style.display = creator ? 'none' : ''); $$('.crt', panel).forEach(l => l.style.display = creator ? 'grid' : 'none'); if (!creator && $('#dd')) $('#dd').open = false; pFx(panel, true); setTimeout(() => $('#f1').focus({preventScroll: true}), 1000); };
   $$('[data-open-panel]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); toggleMenu(false); openPanel(b.hasAttribute('data-creator')); }));
   $$('[data-close]', panel).forEach(b => b.addEventListener('click', () => pFx(panel, false)));
